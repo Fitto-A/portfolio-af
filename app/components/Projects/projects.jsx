@@ -1,0 +1,92 @@
+import React from 'react';
+import { ProjectsData } from '@/data/projectsData';
+import Slider from '../Sliders/slider';
+import { PiArrowLeftThin, PiArrowRightThin } from 'react-icons/pi';
+
+export default function Projects() {
+    return (
+        <section className="bg-black py-8">
+            {ProjectsData?.map((project, index) => {
+                return !(index % 2) ? (
+                    <div key={project.title} className="grid grid-cols-2 gap-0 py-14 px-14">
+                        {/* //* DATA */}
+                        <div className="flex flex-col justify-between">
+                            <div className="flex flex-col border border-black-300 p-8 relative h-fit border-r-0">
+                                <h4 className="text-orange text-4xl font-semibold">{project.title}</h4>
+                                <h4 className="text-black-300 text-xl mb-4">{project.subtitle}</h4>
+                                <p className="font-sans text-black-100 ">
+                                    {project.description} {project.description}
+                                </p>
+                            </div>
+                            <div className="flex border border-black-300 p-8 relative h-fit border-r-0 uppercase text-green text-sm">
+                                {project.technologies.map((tec) => {
+                                    return (
+                                        <div key={tec} className="py-1 px-4 border border-green rounded-full mr-2">
+                                            {tec}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                        {/* //* IMAGES */}
+                        <div className="flex flex-col border border-black-300">
+                            <div className="flex w-full justify-between items-center p-2">
+                                <PiArrowLeftThin className="text-3xl text-black-300" />
+                                <div className="border-black-300 border-t w-3/5"></div>
+                                <PiArrowRightThin className="text-3xl text-black-300" />
+                            </div>
+
+                            <div className="px-8 py-4">
+                                <Slider images={project.images} />
+                            </div>
+                            <div className="flex w-full justify-between items-center p-2">
+                                <PiArrowLeftThin className="text-3xl text-black-300" />
+                                <div className="border-black-300 border-t w-3/5"></div>
+                                <PiArrowRightThin className="text-3xl text-black-300" />
+                            </div>
+                        </div>
+                    </div>
+                ) : (
+                    <div key={project.title} className="grid grid-cols-2 gap-0 py-14 px-14">
+                        {/* //* IMAGES */}
+                        <div className="flex flex-col border border-black-300">
+                            <div className="flex w-full justify-between items-center p-2">
+                                <PiArrowLeftThin className="text-3xl text-black-300" />
+                                <div className="border-black-300 border-t w-3/5"></div>
+                                <PiArrowRightThin className="text-3xl text-black-300" />
+                            </div>
+
+                            <div className="px-8 py-4">
+                                <Slider images={project.images} />
+                            </div>
+                            <div className="flex w-full justify-between items-center p-2">
+                                <PiArrowLeftThin className="text-3xl text-black-300" />
+                                <div className="border-black-300 border-t w-3/5"></div>
+                                <PiArrowRightThin className="text-3xl text-black-300" />
+                            </div>
+                        </div>
+                        {/* //* DATA */}
+                        <div className="flex flex-col justify-between">
+                            <div className="flex flex-col border border-black-300 p-8 relative h-fit border-l-0">
+                                <h4 className="text-orange text-4xl font-semibold">{project.title}</h4>
+                                <h4 className="text-black-300 text-xl mb-4">{project.subtitle}</h4>
+                                <p className="font-sans text-black-100 ">
+                                    {project.description} {project.description}
+                                </p>
+                            </div>
+                            <div className="flex border border-black-300 p-8 relative h-fit border-l-0 uppercase text-green text-sm">
+                                {project.technologies.map((tec) => {
+                                    return (
+                                        <div key={tec} className="py-1 px-4 border border-green rounded-full mr-2">
+                                            {tec}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                );
+            })}
+        </section>
+    );
+}

@@ -1,18 +1,73 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
-  theme: {
-    extend: {
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic':
-          'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-      },
+    content: [
+        './pages/**/*.{js,ts,jsx,tsx,mdx}',
+        './components/**/*.{js,ts,jsx,tsx,mdx}',
+        './app/**/*.{js,ts,jsx,tsx,mdx}',
+    ],
+    theme: {
+        extend: {
+            backgroundImage: {
+                'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+            },
+            colors: {
+                blue: {
+                    DEFAULT: '#434d66',
+                },
+                black: {
+                    100: '#C0C5D8',
+                    200: '#434d66',
+                    300: '#363F59',
+                    400: '#2F364C',
+                    DEFAULT: '#191d29',
+                },
+                green: {
+                    DEFAULT: '#38aba3',
+                    700: '#236C67',
+                },
+                orange: {
+                    200: '#FCD0A1',
+                    300: '#F79F79',
+                    DEFAULT: '#ee6c4d',
+                },
+                purple: {
+                    300: '#A690A4',
+                    DEFAULT: '#886D86',
+                },
+                yellow: {
+                    200: '#F1FEC6',
+                    DEFAULT: '#F7D08A',
+                },
+                rose: {
+                    DEFAULT: '#B5446E',
+                },
+            },
+            screens: {
+                sm: '640px',
+                // => @media (min-width: 640px) { ... }
+
+                md: '768px',
+                // => @media (min-width: 768px) { ... }
+
+                lg: '1024px',
+                // => @media (min-width: 1024px) { ... }
+
+                xl: '1536px',
+                // => @media (min-width: 1280px) { ... }
+
+                '2xl': '1900px',
+                // => @media (min-width: 1536px) { ... }
+            },
+        },
     },
-  },
-  plugins: [],
-}
+    plugins: [],
+};
+
+// $blue: #434d66;
+// $dark-blue: #191d29;
+// $green: #38aba3;
+// $white: #ecebf3;
+// $brown: #b98b02;
+// $yellow: #f1c711;
+// $orange: #ee6c4d;
