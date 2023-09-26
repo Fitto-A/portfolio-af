@@ -5,10 +5,10 @@ import { PiArrowLeftThin, PiArrowRightThin } from 'react-icons/pi';
 
 export default function Projects() {
     return (
-        <section className="bg-black py-8">
+        <section className="bg-black py-8 ">
             {ProjectsData?.map((project, index) => {
                 return !(index % 2) ? (
-                    <div key={project.title} className="grid grid-cols-2 gap-0 py-14 px-14">
+                    <div key={project.title} className="grid grid-cols-2 gap-0 py-14 px-14 w-[90%] 2xl:w-[86%] m-auto">
                         {/* //* DATA */}
                         <div className="flex flex-col justify-between">
                             <div className="flex flex-col border border-black-300 p-8 relative h-fit border-r-0">
@@ -47,7 +47,7 @@ export default function Projects() {
                         </div>
                     </div>
                 ) : (
-                    <div key={project.title} className="grid grid-cols-2 gap-0 py-14 px-14">
+                    <div key={project.title} className="grid grid-cols-2 gap-0 py-14 px-14 w-[90%] 2xl:w-[86%] m-auto">
                         {/* //* IMAGES */}
                         <div className="flex flex-col border border-black-300">
                             <div className="flex w-full justify-between items-center p-2">

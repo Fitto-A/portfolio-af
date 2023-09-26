@@ -25,7 +25,7 @@ export default function Slider({ images }) {
                         className={`keen-slider__slide number-slide${index + 1}`}
                         src={img}
                         alt={img}
-                        height={350}
+                        height={380}
                     />
                 );
             })}

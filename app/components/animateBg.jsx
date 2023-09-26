@@ -35,7 +35,7 @@ export default function AnimateBg() {
                     </div>
                     <div className="w-full flex flex-col justify-center items-center">
                         <h1 className="text-5xl font-bold text-green mb-4">Agustin Fittipaldi</h1>
-                        <h2 className="text-3xl text-black-300 center font-sans">Desarrollo web Full Stack</h2>
+                        <h2 className="text-3xl text-black-300 center font-sans">Full Stack Developer</h2>
                     </div>
                 </motion.div>
                 <motion.div
