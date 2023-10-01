@@ -9,7 +9,7 @@ export default function ProjectHomePart({ data, reverse }) {
     return (
         <>
             {data && (
-                <>
+                <div className="pt-8">
                     <section className="flex flex-col w-full h-2/6 ">
                         <div
                             className={`flex flex-col h-4/5 w-full justify-between relative ${
@@ -35,7 +35,7 @@ export default function ProjectHomePart({ data, reverse }) {
                             </div>
                             <p className="text-base mt-2 px-8 mb-6">{description}</p>
                         </motion.div>
-                        <div className={`flex items-center w-full ${reverse ? 'flex-row-reverse' : 'flex-row'} `}>
+                        <div className={`flex items-center w-full ${reverse ? 'flex-row-reverse ' : 'flex-row'} `}>
                             <Image
                                 src={image2}
                                 height={350}
@@ -89,7 +89,7 @@ export default function ProjectHomePart({ data, reverse }) {
                             </div> */}
                         </div>
                     </section>
-                </>
+                </div>
             )}
         </>
     );

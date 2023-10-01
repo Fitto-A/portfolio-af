@@ -18,7 +18,7 @@ export default function Projects() {
                                     {project.description} {project.description}
                                 </p>
                             </div>
-                            <div className="flex border border-black-300 p-8 relative h-fit border-r-0 uppercase text-green text-sm">
+                            <div className="flex flex-col lg:flex-row border border-black-300 p-8 relative h-fit border-r-0 uppercase text-green text-sm">
                                 {project.technologies.map((tec) => {
                                     return (
                                         <div key={tec} className="py-1 px-4 border border-green rounded-full mr-2">
@@ -74,7 +74,7 @@ export default function Projects() {
                                     {project.description} {project.description}
                                 </p>
                             </div>
-                            <div className="flex border border-black-300 p-8 relative h-fit border-l-0 uppercase text-green text-sm">
+                            <div className="flex flex-col lg:flex-row border border-black-300 p-8 relative h-fit border-l-0 uppercase text-green text-sm">
                                 {project.technologies.map((tec) => {
                                     return (
                                         <div key={tec} className="py-1 px-4 border border-green rounded-full mr-2">
