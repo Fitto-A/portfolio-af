@@ -1,5 +1,5 @@
 'use client';
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import '@/app/globals.css';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import LogoImage from '../../assets/Logo-af-green-01.svg';
@@ -7,7 +7,7 @@ import { PiArrowLeftThin, PiArrowRightThin } from 'react-icons/pi';
 import ProjectHomePart from './ProjectHomePart/projectHomePart';
 import { HomeProjects as data } from '@/data/data';
 import ProjectHomePartResponsive from './ProjectHomePart/projectHomePartResponsive';
-
+import { PiHandGrabbing } from 'react-icons/pi';
 // Check windows size on page load
 function useWindowSize() {
     const [size, setSize] = useState([0, 0]);
@@ -23,6 +23,7 @@ function useWindowSize() {
 }
 
 export default function AnimateBg() {
+    const [grabIndicator, setGrabIndicator] = useState(true);
     const [width, height] = useWindowSize();
     const x = useMotionValue(0);
     const y = useMotionValue(0);
@@ -50,6 +51,14 @@ export default function AnimateBg() {
     const opacityLeft = useTransform(width > 1500 ? x : y, xInput, rangeOpacityLeft);
     const opacityCenter = useTransform(width > 1500 ? x : y, xInput, rangeOpacityCenter);
     const opacityRight = useTransform(width > 1500 ? x : y, xInput, rangeOpacityRight);
+
+    useEffect(() => {
+        if (x.current !== 0 && grabIndicator) {
+            setGrabIndicator(false);
+            console.log(grabIndicator);
+        }
+        console.log(x, grabIndicator);
+    }, [x, grabIndicator]);
 
     return (
         <>
@@ -95,7 +104,7 @@ export default function AnimateBg() {
                 </motion.div>
             </motion.div>
             <motion.div
-                className="h-48 w-48 -mt-28 bg-transparent flex rounded-md absolut cursor-grab active:cursor-grabbing  m-auto z-50 absolute"
+                className="h-48 w-48 -mt-28 bg-transparent flex  rounded-md absolut cursor-grab active:cursor-grabbing m-auto z-50 absolute justify-center items-end"
                 drag
                 style={width > 1500 ? { x } : { y }}
                 // dragDirectionLock={false}
@@ -116,7 +125,15 @@ export default function AnimateBg() {
                 }
             >
                 {/* // ! LOGO */}
-                <LogoImage className="opacity-40 hover:opacity-100 " />
+                <LogoImage onClick={() => setGrabIndicator(false)} className="opacity-40 hover:opacity-100 " />
+
+                {grabIndicator && (
+                    <span className="absolute flex h-6 w-6 -ml-4 mb-4">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange opacity-75"></span>
+                        <PiHandGrabbing className="relative inline-flex text-2xl text-white m-auto" />
+                    </span>
+                )}
+
                 {/* <h1 className="text-4xl text-white">
                     {height};{width}
                 </h1> */}

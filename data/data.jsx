@@ -18,6 +18,6 @@ export const HomeProjects = [
         subtitle: 'Gestor de pedidos mayoristas Marechiare',
         description:
             'Gestión de armado de flota de buques pesqueros. Registro de pesca. Envío de distintos reportes personalizados por email. ',
-        technologies: ['React', 'C#', 'SQL', 'Reporting Services', 'Material UI'],
+        technologies: ['React', 'Next js', 'Tailwind'],
     },
 ];

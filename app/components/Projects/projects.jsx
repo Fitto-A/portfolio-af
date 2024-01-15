@@ -1,22 +1,38 @@
-import React from 'react';
+'use client';
+import React, { useState } from 'react';
 import { ProjectsData } from '@/data/projectsData';
 import Slider from '../Sliders/slider';
 import { PiArrowLeftThin, PiArrowRightThin } from 'react-icons/pi';
+import CustomButton from '../CustomButton/customButton';
+import ModalProject from '../ModalProjects/modalProject';
 
 export default function Projects() {
+    const [openModal, setOpenModal] = useState(false);
+    const [projectModalId, setProjectModalId] = useState(0);
+
+    function openProjectModal(id) {
+        setProjectModalId(id);
+        setOpenModal(true);
+    }
+
     return (
-        <section className="bg-black py-8 ">
+        <section className="bg-black py-8 overflow-x-hidden">
+            {openModal && projectModalId > 0 && <ModalProject projectId={projectModalId} setOpenModal={setOpenModal} />}
             {ProjectsData?.map((project, index) => {
                 return !(index % 2) ? (
-                    <div key={project.title} className="grid grid-cols-2 gap-0 py-14 px-14 w-[90%] 2xl:w-[86%] m-auto">
+                    <div
+                        key={project.title}
+                        className="z-10 grid grid-cols-2 gap-0 py-14 px-14 w-[90%] 2xl:w-[86%] m-auto"
+                    >
                         {/* //* DATA */}
                         <div className="flex flex-col justify-between">
                             <div className="flex flex-col border border-black-300 p-8 relative h-fit border-r-0">
                                 <h4 className="text-orange text-4xl font-semibold">{project.title}</h4>
                                 <h4 className="text-black-300 text-xl mb-4">{project.subtitle}</h4>
-                                <p className="font-sans text-black-100 ">
-                                    {project.description} {project.description}
-                                </p>
+                                <p className="font-sans text-black-100 ">{project.description}</p>
+                                <div className="flex item-start mt-4">
+                                    <CustomButton onClick={() => openProjectModal(project.id)}>Ver más</CustomButton>
+                                </div>
                             </div>
                             <div className="flex flex-col lg:flex-row border border-black-300 p-8 relative h-fit border-r-0 uppercase text-green text-sm">
                                 {project.technologies.map((tec) => {
@@ -73,6 +89,9 @@ export default function Projects() {
                                 <p className="font-sans text-black-100 ">
                                     {project.description} {project.description}
                                 </p>
+                                <div className="flex item-start mt-4">
+                                    <CustomButton onClick={() => openProjectModal(project.id)}>Ver más</CustomButton>
+                                </div>
                             </div>
                             <div className="flex flex-col lg:flex-row border border-black-300 p-8 relative h-fit border-l-0 uppercase text-green text-sm">
                                 {project.technologies.map((tec) => {
