@@ -41,22 +41,42 @@ const ModalProject = ({ projectId, setOpenModal }) => {
                         alt=""
                         className={`flex bottom-0 drop-shadow-2xl rounded-lg mr-12 `}
                     />
-                    <p className="font-sans text-lg leading-8 text-black-100">{project.description} </p>
+                    <p className="font-sans text-lg leading-8 text-black-100 border-t border-b border-black-400 py-4">
+                        {project.description}
+                    </p>
                 </div>
             </div>
-            <div className="flex flex-row w-full justify-between mt-36">
+            <div className="flex flex-row w-full justify-between mt-36 items-center">
                 <div>
-                    <div className="px-8 py-4">
-                        <Slider images={project.images} />
-                    </div>
+                    {project.description2 && (
+                        <p className="font-sans text-lg leading-8 text-black-100 border-t border-b border-black-400 py-4">
+                            {project.description2}
+                        </p>
+                    )}
+                    {project.acquiredKnowledge && (
+                        <p className="font-sans text-lg leading-8 text-black-100 border-t border-b border-black-400 py-4">
+                            {project.acquiredKnowledge}
+                        </p>
+                    )}
+                    {project.technologies && (
+                        <div className="border-t border-b border-black-300 p-8 relative h-fit">
+                            <h5 className="text-black-100 text-xl">Tecnologías que apliqué en el proyecto:</h5>
+                            <div className="flex flex-col lg:flex-row space-x-4 space-y-4 flex-wrap items-end uppercase text-sm text-green ">
+                                {project.technologies.map((tec) => {
+                                    return (
+                                        <div key={tec} className="py-1 px-4 border border-green rounded-full h-fit">
+                                            {tec}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    )}
                 </div>
                 <div>
-                    <Image
-                        src={project.shutter2}
-                        height={450}
-                        alt=""
-                        className={`flex bottom-0 drop-shadow-2xl rounded-lg mr-12 `}
-                    />
+                    <div className=" py-4">
+                        <Slider images={project.images} />
+                    </div>
                 </div>
             </div>
         </section>

@@ -11,7 +11,10 @@ export const ProjectsData = [
         subtitle: 'Aplicación de Gestión de flota',
         description:
             'Armado de flota y registro de pesca de buques pesqueros. Gestión de distintos reportes dinámicos. Entre otras funcionalidades. Armado de flota y registro de pesca de buques pesqueros. Gestión de distintos reportes dinámicos. Entre otras funcionalidades. Armado de flota y registro de pesca de buques pesqueros. Gestión de distintos reportes dinámicos. Entre otras funcionalidades.',
-        technologies: ['React', 'C#', 'SQL', 'Reporting Services', 'Material UI'],
+        technologiesIntro: '',
+        technologies: ['React', 'C#', 'SQL', 'Reporting Services', 'TanStack Query', 'Material UI'],
+        description2: '',
+        acquiredKnowledge: '',
     },
     {
         id: 2,

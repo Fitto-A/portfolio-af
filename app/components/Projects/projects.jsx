@@ -34,10 +34,10 @@ export default function Projects() {
                                     <CustomButton onClick={() => openProjectModal(project.id)}>Ver más</CustomButton>
                                 </div>
                             </div>
-                            <div className="flex flex-col lg:flex-row border border-black-300 p-8 relative h-fit border-r-0 uppercase text-green text-sm">
+                            <div className="flex flex-col lg:flex-row space-x-4 space-y-4 flex-wrap border border-black-300 p-8 relative h-fit border-r-0 uppercase text-green text-sm items-end">
                                 {project.technologies.map((tec) => {
                                     return (
-                                        <div key={tec} className="py-1 px-4 border border-green rounded-full mr-2">
+                                        <div key={tec} className="py-1 px-4 border border-green rounded-full h-fit">
                                             {tec}
                                         </div>
                                     );

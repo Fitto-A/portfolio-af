@@ -1,11 +1,27 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    content: [
-        './pages/**/*.{js,ts,jsx,tsx,mdx}',
-        './components/**/*.{js,ts,jsx,tsx,mdx}',
-        './app/**/*.{js,ts,jsx,tsx,mdx}',
-    ],
+    darkMode: ['class'],
+    content: ['./pages/**/*.{js,jsx}', './components/**/*.{js,jsx}', './app/**/*.{js,jsx}', './src/**/*.{js,jsx}'],
+    prefix: '',
     theme: {
+        container: {
+            screens: {
+                sm: '640px',
+                // => @media (min-width: 640px) { ... }
+
+                md: '768px',
+                // => @media (min-width: 768px) { ... }
+
+                lg: '1024px',
+                // => @media (min-width: 1024px) { ... }
+
+                xl: '1536px',
+                // => @media (min-width: 1280px) { ... }
+
+                '2xl': '1900px',
+                // => @media (min-width: 1536px) { ... }
+            },
+        },
         extend: {
             backgroundImage: {
                 'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
@@ -43,31 +59,26 @@ module.exports = {
                     DEFAULT: '#B5446E',
                 },
             },
-            screens: {
-                sm: '640px',
-                // => @media (min-width: 640px) { ... }
-
-                md: '768px',
-                // => @media (min-width: 768px) { ... }
-
-                lg: '1024px',
-                // => @media (min-width: 1024px) { ... }
-
-                xl: '1536px',
-                // => @media (min-width: 1280px) { ... }
-
-                '2xl': '1900px',
-                // => @media (min-width: 1536px) { ... }
+            borderRadius: {
+                lg: 'var(--radius)',
+                md: 'calc(var(--radius) - 2px)',
+                sm: 'calc(var(--radius) - 4px)',
+            },
+            keyframes: {
+                'accordion-down': {
+                    from: { height: '0' },
+                    to: { height: 'var(--radix-accordion-content-height)' },
+                },
+                'accordion-up': {
+                    from: { height: 'var(--radix-accordion-content-height)' },
+                    to: { height: '0' },
+                },
+            },
+            animation: {
+                'accordion-down': 'accordion-down 0.2s ease-out',
+                'accordion-up': 'accordion-up 0.2s ease-out',
             },
         },
     },
-    plugins: [],
+    plugins: [require('tailwindcss-animate')],
 };
-
-// $blue: #434d66;
-// $dark-blue: #191d29;
-// $green: #38aba3;
-// $white: #ecebf3;
-// $brown: #b98b02;
-// $yellow: #f1c711;
-// $orange: #ee6c4d;
