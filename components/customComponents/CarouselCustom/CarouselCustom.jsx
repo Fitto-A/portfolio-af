@@ -18,7 +18,7 @@ import * as React from 'react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Image from 'next/image';
 
-export default function CarouselCustom({ images }) {
+export default function CarouselCustom({ images, prevNextBtn = true }) {
     return (
         <Carousel
             opts={{
@@ -39,8 +39,12 @@ export default function CarouselCustom({ images }) {
                     </CarouselItem>
                 ))}
             </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
+            {prevNextBtn && (
+                <>
+                    <CarouselPrevious />
+                    <CarouselNext />
+                </>
+            )}
         </Carousel>
     );
 }

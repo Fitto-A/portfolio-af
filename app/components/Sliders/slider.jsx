@@ -10,7 +10,7 @@ export default function Slider({ images }) {
         loop: true,
         mode: 'free-snap',
         slides: {
-            perView: 3,
+            perView: 1,
             spacing: 15,
         },
     });
