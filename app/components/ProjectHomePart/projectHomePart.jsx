@@ -9,19 +9,20 @@ export default function ProjectHomePart({ data, reverse }) {
     return (
         <>
             {data && (
-                <div className="pt-8">
-                    <section className="flex flex-col w-full h-2/6 ">
+                <section className="flex flex-col justify-between h-full pt-8">
+                    <article className="flex flex-col w-full h-1/6 ">
                         <div
                             className={`flex flex-col h-4/5 w-full justify-between relative ${
                                 reverse ? ' text-start items-start pl-4' : ' items-end text-end pr-4'
                             }`}
                         >
-                            <div>
-                                <CustomButton>Más Proyectos</CustomButton>
+                            <div className="flex flex-row space-x-4">
+                                <CustomButton>About</CustomButton>
+                                <CustomButton>Otros Proyectos</CustomButton>
                             </div>
                         </div>
-                    </section>
-                    <section className="flex flex-col w-full items-end ">
+                    </article>
+                    <article className="flex flex-col w-full items-end ">
                         <motion.div
                             animate={{ x: 0 }}
                             initial={false}
@@ -69,7 +70,7 @@ export default function ProjectHomePart({ data, reverse }) {
                                         reverse ? ' justify-start' : ' pl-6 justify-end'
                                     }`}
                                 >
-                                    <CustomButton>Ver más</CustomButton>
+                                    <CustomButton>Ver más detalles</CustomButton>
                                 </div>
                             </div>
                             {/* <Image src={image2} height={300} alt="" className="flex bottom-0 rounded-tl-lg" /> */}
@@ -88,8 +89,8 @@ export default function ProjectHomePart({ data, reverse }) {
                                 </button>
                             </div> */}
                         </div>
-                    </section>
-                </div>
+                    </article>
+                </section>
             )}
         </>
     );

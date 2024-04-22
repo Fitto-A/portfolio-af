@@ -4,6 +4,8 @@ import '@/app/globals.css';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import LogoImage from '../../assets/Logo-af-green-01.svg';
 import { PiArrowLeftThin, PiArrowRightThin } from 'react-icons/pi';
+import { SlArrowDown } from 'react-icons/sl';
+import { IoIosArrowDown } from 'react-icons/io';
 import ProjectHomePart from './ProjectHomePart/projectHomePart';
 import { HomeProjects as data } from '@/data/data';
 import ProjectHomePartResponsive from './ProjectHomePart/projectHomePartResponsive';
@@ -88,8 +90,13 @@ export default function AnimateBg() {
                         </div>
                     </div>
                     <div className="w-full flex flex-col absolute lg:relative justify-center items-center mt-[23rem] lg:mt-0">
-                        <h1 className="text-5xl font-bold text-green mb-4">Agustin Fittipaldi</h1>
-                        <h2 className="text-3xl text-black-300 center font-sans">Full Stack Developer</h2>
+                        <div className="w-full flex flex-col items-center space-y-4">
+                            <h1 className="text-5xl font-bold text-green">Agustin Fittipaldi</h1>
+                            <h2 className="text-3xl text-black-300 center font-sans">Full Stack Developer</h2>
+                        </div>
+                        <span>
+                            <SlArrowDown className="text-2xl text-black-300 mt-8" />
+                        </span>
                     </div>
                 </motion.div>
                 <motion.div
@@ -104,7 +111,7 @@ export default function AnimateBg() {
                 </motion.div>
             </motion.div>
             <motion.div
-                className="h-48 w-48 -mt-28 bg-transparent flex  rounded-md absolut cursor-grab active:cursor-grabbing m-auto z-50 absolute justify-center items-end"
+                className="h-48 w-48 -mt-28 bg-transparent flex rounded-md absolut cursor-grab active:cursor-grabbing m-auto z-50 absolute justify-center items-end -mb-[36px] -mr-[26px]"
                 drag
                 style={width > 1500 ? { x } : { y }}
                 // dragDirectionLock={false}
@@ -129,7 +136,7 @@ export default function AnimateBg() {
 
                 {grabIndicator && (
                     <span className="absolute flex h-6 w-6 -ml-4 mb-4">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange opacity-75"></span>
+                        <span className="animate-ping-slow absolute inline-flex h-full w-full rounded-full bg-orange opacity-75"></span>
                         <PiHandGrabbing className="relative inline-flex text-2xl text-white m-auto" />
                     </span>
                 )}

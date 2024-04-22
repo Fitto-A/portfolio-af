@@ -1,5 +1,6 @@
 import GedefLogin from '../assets/gedef/gedef-login-mobile.png';
 import GedefHome from '../assets/gedef/gedef-home.png';
+import Avatar from '@/assets/Avatar.jpg';
 
 export const HomeProjects = [
     {
@@ -21,3 +22,11 @@ export const HomeProjects = [
         technologies: ['React', 'Next js', 'Tailwind'],
     },
 ];
+
+export const AboutData = {
+    avatar: Avatar,
+    description: `Tengo más de 3 años de experiencia en desarrollo de webs, sistemas y aplicaciones. He abordado proyectos de forma freelance, con objetivos puntuales y donde se logró a través de un feedback con el cliente, llegar a un resultado esperado. 
+
+    Desde el año 2022, estoy trabajando en el área de sistemas de una empresa pesquera. Donde principalmente, formé parte del desarrollo de 2 sistemas que se utilizan hoy en día para distintas gestiones dentro de la empresa. Y un tercer sistema que está siendo desarrollado.
+    `,
+};
