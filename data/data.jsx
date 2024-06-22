@@ -1,11 +1,12 @@
 import GedefLogin from '../assets/gedef/gedef-login-mobile.png';
 import GedefHome from '../assets/gedef/gedef-home.png';
+import GedefTest from '@/assets/gedef/gedef-login-test2.jpg';
 import Avatar from '@/assets/Avatar.jpg';
 
 export const HomeProjects = [
     {
         image1: GedefLogin,
-        image2: GedefHome,
+        image2: GedefTest,
         title: 'GEDEF',
         subtitle: 'Aplicación de Gestión de flota',
         description:
@@ -14,7 +15,7 @@ export const HomeProjects = [
     },
     {
         image1: GedefLogin,
-        image2: GedefHome,
+        image2: GedefTest,
         title: 'Venta Mayorista',
         subtitle: 'Gestor de pedidos mayoristas Marechiare',
         description:

@@ -2,7 +2,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import '@/app/globals.css';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
-import LogoImage from '../../assets/Logo-af-green-01.svg';
+import LogoImage from '../../assets/monogramaAF2.svg';
 import { PiArrowLeftThin, PiArrowRightThin } from 'react-icons/pi';
 import { SlArrowDown } from 'react-icons/sl';
 import { IoIosArrowDown } from 'react-icons/io';
@@ -10,6 +10,7 @@ import ProjectHomePart from './ProjectHomePart/projectHomePart';
 import { HomeProjects as data } from '@/data/data';
 import ProjectHomePartResponsive from './ProjectHomePart/projectHomePartResponsive';
 import { PiHandGrabbing } from 'react-icons/pi';
+
 // Check windows size on page load
 function useWindowSize() {
     const [size, setSize] = useState([0, 0]);
@@ -57,17 +58,15 @@ export default function AnimateBg() {
     useEffect(() => {
         if (x.current !== 0 && grabIndicator) {
             setGrabIndicator(false);
-            console.log(grabIndicator);
         }
-        console.log(x, grabIndicator);
-    }, [x, grabIndicator]);
+    }, [x, y, grabIndicator]);
 
     return (
         <>
-            <motion.div className="h-screen w-screen grid grid-rows-3 lg:grid-cols-3 gap-0 bg-black">
+            <motion.div className="bg-gradient opacity-100 h-screen w-screen grid grid-rows-3 lg:grid-cols-5 gap-0 ">
                 <motion.div
                     style={{ opacity: opacityLeft }}
-                    className="bg-black-300 h-screen z-20 flex flex-col justify-between gap-0 relative"
+                    className="backdrop-blur-sm shadow-2xl h-screen z-20 lg:col-span-2 flex flex-col justify-between gap-0 relative"
                 >
                     {/* {data && <ProjectHomePart data={data[0]} reverse={false} />} */}
                     {width > 1500 ? (
@@ -78,10 +77,10 @@ export default function AnimateBg() {
                 </motion.div>
                 <motion.div
                     style={{ opacity: opacityCenter }}
-                    className="bg-black h-screen z-20 grid grid-rows-3 gap-0"
+                    className=" h-screen z-20 lg:col-span-1 grid grid-rows-3 gap-0"
                 >
-                    <div className="flex w-3/4 items-center m-auto justify-between"></div>
-                    <div className="flex w-[100%] lg:w-3/4 items-center m-auto h-full rotate-90 lg:rotate-0 -mt-[23rem] lg:-mt-8 justify-between">
+                    <div className="flex w-full items-center m-auto justify-between"></div>
+                    <div className="flex w-[100%] lg:w-full items-center m-auto h-full rotate-90 lg:rotate-0 -mt-[23rem] lg:-mt-8 justify-between">
                         <div className="h-full flex items-end lg:items-center">
                             <PiArrowLeftThin className="text-7xl text-black-300" />
                         </div>
@@ -91,7 +90,7 @@ export default function AnimateBg() {
                     </div>
                     <div className="w-full flex flex-col absolute lg:relative justify-center items-center mt-[23rem] lg:mt-0">
                         <div className="w-full flex flex-col items-center space-y-4">
-                            <h1 className="text-5xl font-bold text-green">Agustin Fittipaldi</h1>
+                            <h1 className="text-4xl font-bold text-green ">Agustin Fittipaldi</h1>
                             <h2 className="text-3xl text-black-300 center font-sans">Full Stack Developer</h2>
                         </div>
                         <span>
@@ -101,7 +100,7 @@ export default function AnimateBg() {
                 </motion.div>
                 <motion.div
                     style={{ opacity: opacityRight }}
-                    className="bg-black-300 h-screen z-20 flex flex-col justify-between gap-0  absolute lg:relative "
+                    className="backdrop-blur-sm shadow-2xl h-screen z-20 lg:col-span-2 flex flex-col justify-between gap-0 absolute lg:relative "
                 >
                     {width > 1500 ? (
                         <>{data && <ProjectHomePart data={data[1]} reverse={true} />}</>
@@ -133,7 +132,6 @@ export default function AnimateBg() {
             >
                 {/* // ! LOGO */}
                 <LogoImage onClick={() => setGrabIndicator(false)} className="opacity-40 hover:opacity-100 " />
-
                 {grabIndicator && (
                     <span className="absolute flex h-6 w-6 -ml-4 mb-4">
                         <span className="animate-ping-slow absolute inline-flex h-full w-full rounded-full bg-orange opacity-75"></span>

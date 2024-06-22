@@ -9,22 +9,39 @@ import PartesPesca from '@/assets/gedef/galeria/Partes de pesca de marea - GEDEF
 import KPI from '@/assets/gedef/galeria/Reportes interfaz - GEDEF.jpg';
 import KPI2 from '@/assets/gedef/galeria/Reportes interfaz 2 - GEDEF.jpg';
 
+import GedefShutter from '@/assets/gedef/gedef-login-test2.jpg';
+import GedefShutterMobile from '@/assets/gedef/gedefMobile.jpg';
+
 export const ProjectsData = [
     {
         id: 1,
         images: [ArmadoDeRoles, ArmadoDeTripulacion, DetallesMarea, EditarFrancos, FormPP, PartesPesca, KPI, KPI2],
-        shutter: GedefLogin,
-        shutter2: GedefHome,
+        shutter: GedefShutter,
+        shutter2: GedefShutterMobile,
         title: 'GEDEF',
         subtitle: 'Aplicación de Gestión de flota',
-        description: `Armado de flota y registro de pesca de buques pesqueros. Gestión de distintos reportes dinámicos. Entre otras funcionalidades. Armado de flota y registro de pesca de buques pesqueros.
+        brief: 'Aplicación para gestionar el armado y producción de buques pesqueros. Desde el armado previo a la zarpada, datos de la tripulación y el barco, hasta el parte de producción diaria en tiempo real.',
+        intro: `Sistema de gestión de buques pesqueros. En él se llevan a cabo distintas tareas, como el armado de la tripulación y el parte de producción del barco. A su vez, con estos datos, se generan distintos reportes diarios. 
+
+        En este proyecto, estuve a cargo del desarrollo, tanto del front como del backend. Además, formé parte de la planificación, el armado de la base de datos y el armado de distintos reportes.
+        `,
+        description: `Con este proyecto pude mejorar mis habilidades con React y además adentrarme en el mundo del backend con .Net. Se buscó una aplicación responsive y con interfaces intuitivas. 
+
+        Uno de los mayores desafíos del desarrollo, fue el ir adaptándolo a los distintos cambios que se fueron dando. Si bien hubo una planificación previa, se fueron agregando nuevas funcionalidades, lo que hizo que se cambie la forma de realizar algunas gestiones dentro de la aplicación o, que se modifiquen ciertas secciones.
         
-        Gestión de distintos reportes dinámicos. Entre otras funcionalidades. Armado de flota y registro de pesca de buques pesqueros. Gestión de distintos reportes dinámicos. Entre otras funcionalidades.`,
-        technologiesIntro:
-            'Armado de flota y registro de pesca de buques pesqueros. Gestión de distintos reportes dinámicos. Entre otras funcionalidades. ',
-        technologies: ['React', 'C#', 'SQL', 'Reporting Services', 'TanStack Query', 'Material UI'],
-        description2: 'description 2? ',
-        acquiredKnowledge: '',
+        Como resultado, el sistema abarca: el armado de la flota (tripulantes embarcados y sus roles dentro del barco), los partes de pesca (registro de pesca diario), el acta de descarga (registro de la pesca descargada en puerto), una sección de rrhh (permite distintas gestiones de cada uno de los tripulantes, como los viáticos, el sueldo y los francos) y una sección de reportes (gráficos y tablas con datos de pesca por buque). 
+        `,
+        // description: `Armado de flota y registro de pesca de buques pesqueros. Gestión de distintos reportes dinámicos. Entre otras funcionalidades. Armado de flota y registro de pesca de buques pesqueros.
+
+        // Gestión de distintos reportes dinámicos. Entre otras funcionalidades. Armado de flota y registro de pesca de buques pesqueros. Gestión de distintos reportes dinámicos. Entre otras funcionalidades.`,
+        description2: `Además de esto, el GEDEF cuenta con una sección de reportes hecha con Reporting Services de SQL. La cual, facilita la impresión de los distintos contratos y anexos necesarios para embarcar, (todos los datos generados automáticamente a la hora de armar una marea). También cuenta con reportes más detallados, para consultar los datos de pesca y poder comparar entre barcos, y según las fechas seleccionadas. `,
+        technologiesIntro: `El proyecto fue desarrollado con React, React Context, Material Ui y TanStack Query para el Frontend. Aunque este último, solo en algunas secciones del proyecto, las cuales fueron agregadas en versiones posteriores. 
+
+        Para el Backend se utilizó .Net, Entity Framework, SQL y Mailkit.
+        `,
+        technologies: ['React', '.Net', 'SQL', 'Reporting Services', 'TanStack Query', 'Material UI'],
+        acquiredKnowledge: false,
+        responsiveProject: true,
     },
     {
         id: 2,

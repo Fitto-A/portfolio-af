@@ -15,7 +15,7 @@ module.exports = {
                 lg: '1024px',
                 // => @media (min-width: 1024px) { ... }
 
-                xl: '1536px',
+                xl: '1636px',
                 // => @media (min-width: 1280px) { ... }
 
                 '2xl': '1900px',
@@ -39,6 +39,7 @@ module.exports = {
                     450: '#272D3F',
                     500: '#191d29',
                     DEFAULT: '#191d29',
+                    550: '#1D2435',
                     600: '#141924',
                 },
                 green: {
@@ -76,11 +77,16 @@ module.exports = {
                     from: { height: 'var(--radix-accordion-content-height)' },
                     to: { height: '0' },
                 },
+                rotate: {
+                    '0%': { transform: 'rotate(0deg) scale(10)' },
+                    '100%': { transform: 'rotate(-360deg) scale(10)' },
+                },
             },
             animation: {
                 'accordion-down': 'accordion-down 0.2s ease-out',
                 'accordion-up': 'accordion-up 0.2s ease-out',
                 'ping-slow': 'ping 2s cubic-bezier(0, 0, 0.2, 1) infinite',
+                rotate: 'rotate 10s linear infinite',
             },
         },
     },

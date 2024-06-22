@@ -7,10 +7,10 @@ import CustomRoundedLink from '../CustomRoundedLink/CustomRoundedLink';
 
 export default function About() {
     return (
-        <section className="md:h-96 h-fit bg-black-400 flex flex-row items-center md:p-0 p-6 py-8">
-            <article className="flex md:flex-row flex-col w-full lg:space-x-12 space-x-0 space-y-4 items-center justify-center m-auto">
-                <div className="flex flex-col space-y-2">
-                    <span className="flex lg:h-[200px] lg:w-[200px] h-[120px] w-[120px] m-auto">
+        <section className="md:h-96 h-fit bg-black-450 flex flex-row items-center md:p-0 p-6 py-14">
+            <article className="flex md:flex-row flex-col w-full lg:space-x-12 space-x-0 space-y-8 items-center justify-center m-auto">
+                <div className="flex flex-col space-y-2 ">
+                    <span className="flex lg:h-[200px] lg:w-[200px] h-[120px] w-[120px] m-auto rounded-full ">
                         <Image src={AboutData.avatar} height={200} className="rounded-full " alt="" />
                     </span>
                     <span className="flex flex-row space-x-2">
@@ -26,7 +26,7 @@ export default function About() {
                         </div>
                     </span>
                 </div>
-                <p className="text-black-100 md:text-lg text-base whitespace-pre-line max-w-xl text-left">
+                <p className="text-black-100 md:text-lg text-base whitespace-pre-line max-w-xl text-left ">
                     {AboutData.description}
                 </p>
             </article>

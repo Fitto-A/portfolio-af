@@ -15,75 +15,64 @@ export default function ProjectHomePartResponsive({ data, reverse }) {
                             reverse ? 'flex flex-col-reverse w-full items-end' : 'flex flex-col w-full items-end '
                         }
                     >
-                        <motion.div
-                            animate={{ x: 0 }}
-                            initial={false}
-                            className={` w-full text-black-100 2xl:mb-10 xl:mb-4 md:mb-4 sm:mb-4 ${
-                                reverse ? ' text-end flex flex-col-reverse' : 'flex flex-col text-start '
-                            }`}
-                        >
-                            <div className={`${reverse ? 'justify-end ' : 'justify-start '} flex flex-wrap w-full p-6`}>
+                        <article className="flex flex-col w-full h-full">
+                            <motion.div
+                                animate={{ x: 0 }}
+                                initial={false}
+                                className={`flex flex-col w-full text-black-100 space-y-4 text-start `}
+                            >
+                                <div className="flex flex-col px-6">
+                                    <h2 className="text-4xl font-semibold text-orange">{title}</h2>
+                                    <h2 className="text-xl text-green ">{subtitle}</h2>
+                                </div>
+                                <p className="text-base px-6">{description}</p>
+                            </motion.div>
+
+                            <div className={` flex flex-row w-full px-6 py-6 space-x-2 relative justify-start `}>
                                 {technologies.map((tec) => {
                                     return (
                                         <div
                                             key={tec}
-                                            className={`py-1 flex  relative ${
-                                                reverse ? ' items-start ml-6' : 'items-end mr-6 '
-                                            } `}
+                                            className=" text-green py-1 px-2 border border-green rounded-full text-xs uppercase"
                                         >
-                                            <div className="mb-2 text-green py-1 px-3 border border-green rounded-full uppercase text-sm">
-                                                {tec}
-                                            </div>
+                                            {tec}
                                         </div>
                                     );
                                 })}
                             </div>
-                            <div className="flex flex-col w-full h-full px-6 mb-6">
-                                <div className="flex flex-col ">
-                                    <h2 className="text-5xl font-semibold text-orange">{title}</h2>
-                                    <h2 className="text-xl text-green/60 ">{subtitle}</h2>
-                                </div>
-                                <p className="text-base mt-2">{description}</p>
+
+                            <div
+                                className={`pb-12 flex relative w-full px-6 justify-start ${
+                                    reverse ? ' justify-start ' : 'justify-start'
+                                }`}
+                            >
+                                <CustomButton>Ver más detalles</CustomButton>
                             </div>
-                        </motion.div>
+                        </article>
+
                         <div
-                            className={`flex  w-full ${
+                            className={`flex h-full w-full ${
                                 reverse ? 'flex-row-reverse mb-12 items-start' : 'flex-row items-end'
                             } `}
                         >
                             <Image
                                 src={image2}
-                                height={350}
+                                height={400}
+                                width={768}
+                                // style={{ objectFit: 'fill' }}
                                 alt=""
-                                className={`flex bottom-0 drop-shadow-2xl ${
-                                    reverse ? ' rounded-bl-lg' : ' rounded-tr-lg'
-                                } `}
+                                className="flex bottom-0"
                             />
-
-                            <div
-                                className={`flex flex-col w-full ${reverse ? 'items-end pl-4' : 'items-start pr-4'}  `}
-                            >
-                                <div
-                                    className={`flex relative w-full  ${
-                                        reverse ? ' justify-start pt-6 pb-6' : 'justify-end pl-6 pb-6'
-                                    }`}
-                                >
-                                    <CustomButton>Ver más</CustomButton>
-                                </div>
-                            </div>
                         </div>
                     </section>
-                    <section className={`${reverse ? 'justify-end' : 'justify-start'} flex flex-col w-full h-full `}>
-                        <div
-                            className={`flex flex-col h-full w-full  relative ${
-                                reverse
-                                    ? 'justify-end text-start items-start pl-6 mb-6'
-                                    : 'justify-start items-end text-end pr-6 mt-6'
-                            }`}
-                        >
-                            <div>
-                                <CustomButton>Más Proyectos</CustomButton>
-                            </div>
+                    <section
+                        className={` flex flex-col w-full h-full px-6 py-6 ${
+                            reverse ? ' justify-end' : 'justify-start'
+                        }`}
+                    >
+                        <div className="flex flex-row justify-end space-x-4">
+                            <CustomButton>About</CustomButton>
+                            <CustomButton>Proyectos</CustomButton>
                         </div>
                     </section>
                 </div>

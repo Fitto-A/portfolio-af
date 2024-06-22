@@ -1,3 +1,47 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.animateBorderBox {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    border: 3px solid #0000;
+    border-radius: 12px;
+    /* background: linear-gradient(#141924, #141924) padding-box, linear-gradient(
+          var(--angle),
+          #141924,
+          #38aba3
+        ) border-box; */
+    background: linear-gradient(#141924, #141924) padding-box, linear-gradient(var(--angle), rgba(54,63,89,1) 13%, rgba(56,171,163,1) 24%, rgba(54,63,89,1) 35%, rgba(54,63,89,1) 62%, rgba(56,171,163,1) 74%, rgba(54,63,89,1) 86%, rgba(54,63,89,1) 100%) border-box;
+    animation: 35s rotate linear infinite;
+  }
+  
+  @keyframes rotate {
+    to {
+      --angle: 360deg;
+    }
+  }
+  
+  @property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+  }
+  
+  .bg-gradient{
+    background-image: repeating-linear-gradient(45deg, rgba(192,197,216, 0.02) 0px, rgba(192,197,216, 0.02) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.02) 11px, rgba(192,197,216, 0.02) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(90deg, rgba(192,197,216, 0.02) 0px, rgba(192,197,216, 0.02) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.02) 11px, rgba(192,197,216, 0.02) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(0deg, rgba(192,197,216, 0.02) 0px, rgba(192,197,216, 0.02) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.02) 11px, rgba(192,197,216, 0.02) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(135deg, rgba(192,197,216, 0.02) 0px, rgba(192,197,216, 0.02) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.02) 11px, rgba(192,197,216, 0.02) 12px,transparent 12px, transparent 32px),linear-gradient(90deg, rgb(29,36,53),rgb(14,18,26));
+    /* background-image: repeating-linear-gradient(45deg, rgba(192,197,216, 0.01) 0px, rgba(192,197,216, 0.01) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.01) 11px, rgba(192,197,216, 0.01) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(90deg, rgba(192,197,216, 0.01) 0px, rgba(192,197,216, 0.01) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.01) 11px, rgba(192,197,216, 0.01) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(0deg, rgba(192,197,216, 0.01) 0px, rgba(192,197,216, 0.01) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.01) 11px, rgba(192,197,216, 0.01) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(135deg, rgba(192,197,216, 0.01) 0px, rgba(192,197,216, 0.01) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.01) 11px, rgba(192,197,216, 0.01) 12px,transparent 12px, transparent 32px),linear-gradient(90deg, rgb(29,36,53),rgb(14,18,26));   */
+  }
+  /* .bg-gradient{
+    background: repeating-linear-gradient(45deg, hsla(207,0%,63%,0.05) 0px, hsla(207,0%,63%,0.05) 1px,transparent 1px, transparent 11px,hsla(207,0%,63%,0.05) 11px, hsla(207,0%,63%,0.05) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(0deg, hsla(207,0%,63%,0.05) 0px, hsla(207,0%,63%,0.05) 1px,transparent 1px, transparent 11px,hsla(207,0%,63%,0.05) 11px, hsla(207,0%,63%,0.05) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(135deg, hsla(207,0%,63%,0.05) 0px, hsla(207,0%,63%,0.05) 1px,transparent 1px, transparent 11px,hsla(207,0%,63%,0.05) 11px, hsla(207,0%,63%,0.05) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(90deg, hsla(207,0%,63%,0.05) 0px, hsla(207,0%,63%,0.05) 1px,transparent 1px, transparent 11px,hsla(207,0%,63%,0.05) 11px, hsla(207,0%,63%,0.05) 12px,transparent 12px, transparent 32px),linear-gradient(90deg, rgb(54,63,89),rgb(25,29,41));
+  } */
+
+  .logo-shadow{
+    box-shadow: 0px 0px 102px 12px rgba(56,171,163,0.86);
+-webkit-box-shadow: 0px 0px 102px 12px rgba(56,171,163,0.86);
+-moz-box-shadow: 0px 0px 102px 12px rgba(56,171,163,0.86);
+  }

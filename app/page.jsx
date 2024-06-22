@@ -5,7 +5,7 @@ import AnimateBg from './components/animateBg';
 export default function Home() {
     return (
         <main>
-            <div className="flex min-h-screen flex-col items-center justify-center h-screen bg-black overflow-clip">
+            <div className="bg-black flex min-h-screen flex-col items-center justify-center h-screen overflow-clip ">
                 <AnimateBg />
             </div>
             {/* //! ABOUT */}

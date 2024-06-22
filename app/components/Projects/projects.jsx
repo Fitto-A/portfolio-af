@@ -20,8 +20,8 @@ export default function Projects() {
 
     return (
         <main className="bg-black md:py-8 py-5 overflow-x-hidden ">
-            <span className="flex m-auto md:pt-10 py-4 md:px-14 px-6 w-full md:w-[90%] 2xl:w-[86%]">
-                <h2 className="text-3xl text-black-300 center font-sans">Proyectos</h2>
+            <span className="flex m-auto md:pt-10 py-4 md:px-14 px-6 w-full text-center">
+                <h2 className="text-4xl text-black-300 text-center w-full font-sans">Proyectos</h2>
             </span>
             {openModal && projectModalId > 0 && <ModalProject projectId={projectModalId} setOpenModal={setOpenModal} />}
             {ProjectsData?.map((project, index) => {
