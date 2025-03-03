@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import CustomButton from '../CustomButton/customButton';
 import Image from 'next/image';
 

@@ -15,10 +15,10 @@ module.exports = {
                 lg: '1024px',
                 // => @media (min-width: 1024px) { ... }
 
-                xl: '1636px',
+                xl: '1900px',
                 // => @media (min-width: 1280px) { ... }
 
-                '2xl': '1900px',
+                '2xl': '2100px',
                 // => @media (min-width: 1536px) { ... }
             },
         },

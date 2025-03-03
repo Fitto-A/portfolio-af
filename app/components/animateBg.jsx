@@ -88,7 +88,7 @@ export default function AnimateBg() {
                             <PiArrowRightThin className="text-7xl text-black-300" />
                         </div>
                     </div>
-                    <div className="w-full flex flex-col absolute lg:relative justify-center items-center mt-[23rem] lg:mt-0">
+                    <div className="w-full flex flex-col absolute lg:relative justify-center items-center mt-[23rem] lg:mt-0 b-black-200 ">
                         <div className="w-full flex flex-col items-center space-y-4">
                             <h1 className="text-4xl font-bold text-green ">Agustin Fittipaldi</h1>
                             <h2 className="text-3xl text-black-300 center font-sans">Full Stack Developer</h2>

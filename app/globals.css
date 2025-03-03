@@ -45,3 +45,7 @@
 -webkit-box-shadow: 0px 0px 102px 12px rgba(56,171,163,0.86);
 -moz-box-shadow: 0px 0px 102px 12px rgba(56,171,163,0.86);
   }
+
+  .transition-500{
+    @apply transition-all ease-out duration-500 
+  }

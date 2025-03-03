@@ -1,11 +1,8 @@
 'use client';
 import React, { useState } from 'react';
 import { ProjectsData } from '@/data/projectsData';
-import Slider from '../Sliders/slider';
 import { PiArrowLeftThin, PiArrowRightThin } from 'react-icons/pi';
-import CustomButton from '../CustomButton/customButton';
 import ModalProject from '../ModalProjects/modalProject';
-import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import { ProjectDialog } from '../ProjectDialog/ProjectDialog';
 import CarouselCustom from '@/components/customComponents/CarouselCustom/CarouselCustom';
 
@@ -32,14 +29,17 @@ export default function Projects() {
                     >
                         {/* //* DATA */}
                         <article className="flex flex-col justify-between ">
-                            <div className="bg-black-600 flex flex-col border border-black-300 md:p-8 p-4 relative h-fit md:border-r-0">
+                            <div className="bg-black-600 flex flex-col border border-black-300 md:p-8 p-4 relative h-fit md:border-r-0  ">
                                 <h4 className="text-orange md:text-5xl text-4xl font-semibold">{project.title}</h4>
                                 <h4 className="text-black-300 md:text-2xl text-xl font-semibold mb-4">
                                     {project.subtitle}
                                 </h4>
-                                <p className="font-sans text-black-100 whitespace-pre-line md:text-base text-sm ">
+                                <p
+                                    className={`font-sans text-black-100 whitespace-pre-line md:text-base text-sm break-words transition-all ease-out duration-300`}
+                                >
                                     {project.description}
                                 </p>
+
                                 <div className="flex item-start lg:mt-8 mt-4">
                                     <ProjectDialog projectId={project.id} />
                                 </div>
