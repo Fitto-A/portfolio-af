@@ -10,13 +10,16 @@ import KPI from '@/assets/gedef/galeria/Reportes interfaz - GEDEF.jpg';
 import KPI2 from '@/assets/gedef/galeria/Reportes interfaz 2 - GEDEF.jpg';
 
 import GedefShutter from '@/assets/gedef/gedef-login-test2.jpg';
+import GedefPortada from '@/assets/gedef/portada-gedef.jpg';
 import GedefShutterMobile from '@/assets/gedef/gedefMobile.jpg';
+
+import SiriusPortada from '@/assets/sirius/portada-sirius.jpg';
 
 export const ProjectsData = [
     {
         id: 1,
         images: [ArmadoDeRoles, ArmadoDeTripulacion, DetallesMarea, EditarFrancos, FormPP, PartesPesca, KPI, KPI2],
-        shutter: GedefShutter,
+        shutter: GedefPortada,
         shutter2: GedefShutterMobile,
         title: 'GEDEF',
         subtitle: 'Aplicación de Gestión de flota',
@@ -29,8 +32,10 @@ export const ProjectsData = [
 
         Uno de los mayores desafíos del desarrollo, fue el ir adaptándolo a los distintos cambios que se fueron dando. Si bien hubo una planificación previa, se fueron agregando nuevas funcionalidades, lo que hizo que se cambie la forma de realizar algunas gestiones dentro de la aplicación o, que se modifiquen ciertas secciones.
         
-        Como resultado, el sistema abarca: el armado de la flota (tripulantes embarcados y sus roles dentro del barco), los partes de pesca (registro de pesca diario), el acta de descarga (registro de la pesca descargada en puerto), una sección de rrhh (permite distintas gestiones de cada uno de los tripulantes, como los viáticos, el sueldo y los francos) y una sección de reportes (gráficos y tablas con datos de pesca por buque). 
+
         `,
+        //         Como resultado, el sistema abarca: el armado de la flota (tripulantes embarcados y sus roles dentro del barco), los partes de pesca (registro de pesca diario), el acta de descarga (registro de la pesca descargada en puerto), una sección de rrhh (permite distintas gestiones de cada uno de los tripulantes, como los viáticos, el sueldo y los francos) y una sección de reportes (gráficos y tablas con datos de pesca por buque).
+
         // description: `Armado de flota y registro de pesca de buques pesqueros. Gestión de distintos reportes dinámicos. Entre otras funcionalidades. Armado de flota y registro de pesca de buques pesqueros.
 
         // Gestión de distintos reportes dinámicos. Entre otras funcionalidades. Armado de flota y registro de pesca de buques pesqueros. Gestión de distintos reportes dinámicos. Entre otras funcionalidades.`,
@@ -45,6 +50,20 @@ export const ProjectsData = [
     },
     {
         id: 2,
+        images: [],
+        shutter: SiriusPortada,
+        title: 'Sirius',
+        subtitle: 'Sistema de gestión de horas',
+        brief: 'Aplicación para gestionar el armado y producción de buques pesqueros. Desde el armado previo a la zarpada, datos de la tripulación y el barco, hasta el parte de producción diaria en tiempo real.',
+        intro: `Sistema de gestión de buques pesqueros. En él se llevan a cabo distintas tareas, como el armado de la tripulación y el parte de producción del barco. A su vez, con estos datos, se generan distintos reportes diarios. 
+
+        En este proyecto, estuve a cargo del desarrollo, tanto del front como del backend. Además, formé parte de la planificación, el armado de la base de datos y el armado de distintos reportes.
+        `,
+        description: '',
+        technologies: ['React', 'Next js', 'Tailwind', 'Shadcn', 'Node js', 'SQL'],
+    },
+    {
+        id: 5,
         images: [GedefLogin, GedefHome, GedefLogin],
         shutter: GedefLogin,
         title: 'Venta Mayorista',

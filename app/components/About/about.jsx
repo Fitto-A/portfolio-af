@@ -7,8 +7,8 @@ import CustomRoundedLink from '../CustomRoundedLink/CustomRoundedLink';
 
 export default function About() {
     return (
-        <section className="md:h-96 h-fit bg-black-450 flex flex-row items-center md:p-0 p-6 py-14">
-            <article className="flex md:flex-row flex-col w-full lg:space-x-12 space-x-0 space-y-8 items-center justify-center m-auto">
+        <section className="md:h-96 h-fit bg-gradient-about flex flex-row items-center ">
+            <article className="flex md:flex-row flex-col w-full lg:space-x-12 space-x-0 space-y-8 items-center justify-center m-auto h-full p-20">
                 <div className="flex flex-col space-y-2 ">
                     <span className="flex lg:h-[200px] lg:w-[200px] h-[120px] w-[120px] m-auto rounded-full ">
                         <Image src={AboutData.avatar} height={200} className="rounded-full " alt="" />

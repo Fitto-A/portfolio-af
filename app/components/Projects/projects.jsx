@@ -5,6 +5,7 @@ import { PiArrowLeftThin, PiArrowRightThin } from 'react-icons/pi';
 import ModalProject from '../ModalProjects/modalProject';
 import { ProjectDialog } from '../ProjectDialog/ProjectDialog';
 import CarouselCustom from '@/components/customComponents/CarouselCustom/CarouselCustom';
+import ProjectsContainer from './components/ProjectsContainer';
 
 export default function Projects() {
     const [openModal, setOpenModal] = useState(false);
@@ -16,11 +17,14 @@ export default function Projects() {
     }
 
     return (
-        <main className="bg-black md:py-8 py-5 overflow-x-hidden ">
-            <span className="flex m-auto md:pt-10 py-4 md:px-14 px-6 w-full text-center">
+        <main className="bg-gradient py-24 overflow-x-hidden ">
+            {/* <span className="flex m-auto md:pt-10 py-4 md:px-14 px-6 w-full text-center">
                 <h2 className="text-4xl text-black-300 text-center w-full font-sans">Proyectos</h2>
-            </span>
+            </span> */}
             {openModal && projectModalId > 0 && <ModalProject projectId={projectModalId} setOpenModal={setOpenModal} />}
+
+            <ProjectsContainer />
+
             {ProjectsData?.map((project, index) => {
                 return (
                     <section

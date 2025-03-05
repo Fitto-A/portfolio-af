@@ -49,3 +49,21 @@
   .transition-500{
     @apply transition-all ease-out duration-500 
   }
+  .container-card{
+    @apply bg-black-500 border border-black-200 p-8 mb-12
+  }
+.bg-card-gradient{
+  background-image: linear-gradient(to right bottom, #1d2435, #1b2232, #19202e, #181e2b, #161c28, #151b27, #151a25, #141924, #141924, #141924, #141924, #141924);
+}
+
+.bg-gradient-about{
+/*
+* Created with https://www.css-gradient.com
+* Gradient link: https://www.css-gradient.com/?c1=1d2435&c2=141924&gt=r&gd=dbb
+*/
+background: #1D2435;
+background: radial-gradient(at center bottom, #1D2435, #141924);
+}
+/* .bg-card-gradient{
+  background: linear-gradient(#141924, #141924) padding-box, linear-gradient(var(--angle), rgba(54,63,89,1) 13%, rgba(56,171,163,1) 24%, rgba(54,63,89,1) 35%, rgba(54,63,89,1) 62%, rgba(56,171,163,1) 74%, rgba(54,63,89,1) 86%, rgba(54,63,89,1) 100%) border-box;
+} */
