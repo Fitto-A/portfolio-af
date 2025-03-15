@@ -11,6 +11,7 @@ import KPI2 from '@/assets/gedef/galeria/Reportes interfaz 2 - GEDEF.jpg';
 
 import GedefShutter from '@/assets/gedef/gedef-login-test2.jpg';
 import GedefPortada from '@/assets/gedef/portada-gedef.jpg';
+import GedefMobile from '@/assets/gedef/gedef-mobile-01.png';
 import GedefShutterMobile from '@/assets/gedef/gedefMobile.jpg';
 
 import SiriusPortada from '@/assets/sirius/portada-sirius.jpg';
@@ -20,7 +21,7 @@ export const ProjectsData = [
         id: 1,
         images: [ArmadoDeRoles, ArmadoDeTripulacion, DetallesMarea, EditarFrancos, FormPP, PartesPesca, KPI, KPI2],
         shutter: GedefPortada,
-        shutter2: GedefShutterMobile,
+        shutter2: GedefMobile,
         title: 'GEDEF',
         subtitle: 'Aplicación de Gestión de flota',
         brief: 'Aplicación para gestionar el armado y producción de buques pesqueros. Desde el armado previo a la zarpada, datos de la tripulación y el barco, hasta el parte de producción diaria en tiempo real.',
