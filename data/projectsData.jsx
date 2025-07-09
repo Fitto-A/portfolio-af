@@ -9,11 +9,17 @@ import PartesPesca from '@/assets/gedef/galeria/Partes de pesca de marea - GEDEF
 import KPI from '@/assets/gedef/galeria/Reportes interfaz - GEDEF.jpg';
 import KPI2 from '@/assets/gedef/galeria/Reportes interfaz 2 - GEDEF.jpg';
 
+// GEDEF
 import GedefShutter from '@/assets/gedef/gedef-login-test2.jpg';
-import GedefPortada from '@/assets/gedef/portada-gedef.jpg';
+import GedefPortada from '@/assets/gedef/Gedef-Homepage.png';
 import GedefMobile from '@/assets/gedef/gedef-mobile-01.png';
 import GedefShutterMobile from '@/assets/gedef/gedefMobile.jpg';
+import Welcome from '@/assets/gedef/welcome.webp';
+import GestionMareas from '@/assets/gedef/gestion-mareas.jpg';
+import DetailsMarea from '@/assets/gedef/details.jpg';
+import Contexto from '@/assets/gedef/Contexto-y-problema-resuelto.jpg';
 
+// SIRIUS
 import SiriusPortada from '@/assets/sirius/portada-sirius.jpg';
 
 export const ProjectsData = [
@@ -21,9 +27,72 @@ export const ProjectsData = [
         id: 1,
         images: [ArmadoDeRoles, ArmadoDeTripulacion, DetallesMarea, EditarFrancos, FormPP, PartesPesca, KPI, KPI2],
         shutter: GedefPortada,
-        shutter2: GedefMobile,
+        shutter2: Welcome,
         title: 'GEDEF',
         subtitle: 'Aplicación de Gestión de flota',
+        video: {
+            url: '/videos/VideoGedef.mp4',
+            title: 'Armado de flota',
+            description: `Es el proceso inicial dentro del GEDEF. Aquí se prepara la tripulación y otros datos que conforman la marea. Una vez activa, y de forma automática, se informan estos datos por correo. Desde la sección de Reportes se puede descargar la documentación necesaria para que el buque pueda comenzar el viaje.`,
+        },
+        details: [
+            {
+                title: 'Contexto y Problema Resuelto:',
+                content: `
+                GEDEF es una aplicación desarrollada para optimizar la gestión de buques de pesca dentro de una empresa del sector. Antes de su implementación, la administración de las mareas (viajes de pesca) se realizaba mediante planillas de Excel e incluso registros en papel, lo que generaba problemas como:
+
+                • Dispersión de la información y dificultades en la búsqueda de datos.
+                • Errores en la carga y gestión de tripulaciones.
+                • Falta de visualización en tiempo real de la actividad de los buques.
+                
+                GEDEF resolvió estos inconvenientes al centralizar toda la información en una base de datos unificada y permitir que tanto los buques como el personal en tierra accedan y gestionen los datos en tiempo real.
+
+                `,
+                image: Contexto,
+            },
+            {
+                title: 'Mi Rol en el Proyecto:',
+                content: `
+                • Desarrollo completo del frontend con React y diseño UX/UI responsive para escritorio y dispositivos móviles.
+
+                • Implementación del backend en .NET y SQL Server, incluyendo la estructura de la base de datos.
+                
+                • Participación en la planificación del proyecto y trabajo en equipo en la implementación y testeo.
+                
+                • Colaboración en la generación de reportes con SSRS.               
+                `,
+                image: Welcome,
+            },
+            {
+                title: 'Tecnologías Utilizadas',
+                technologies: ['React', '.Net', 'SQL', 'Reporting Services', 'TanStack Query', 'Material UI'],
+                content: `
+                • Frontend: React con Material UI para la interfaz de usuario y una experiencia fluida en dispositivos de escritorio y móviles.
+                
+                • Backend: .NET y SQL Server, garantizando una estructura robusta para la gestión de datos.
+                
+                • Reportes: Integración con SSRS para la generación de reportes automáticos y envío de informes.
+
+
+`,
+                image: GestionMareas,
+            },
+            {
+                title: 'Desafíos y Aprendizajes',
+                content: `
+                Este proyecto representó mi primera experiencia en el desarrollo de una aplicación de gran escala, involucrando distintos sectores de la empresa. Algunos de los principales desafíos fueron:
+
+                • Manejo de cambios en los requisitos: A medida que avanzaba el desarrollo, se identificaron nuevas necesidades que requirieron replantear y rediseñar ciertas funcionalidades.
+                
+                • Optimización de la arquitectura: Diseño de una estructura escalable para futuras ampliaciones del sistema.
+                
+                • Manejo de casos excepcionales: Consideraciones específicas como incidentes a bordo o cambios en la tripulación, lo que requirió adaptar la lógica de negocio.
+
+`,
+                image: DetailsMarea,
+            },
+        ],
+
         brief: 'Aplicación para gestionar el armado y producción de buques pesqueros. Desde el armado previo a la zarpada, datos de la tripulación y el barco, hasta el parte de producción diaria en tiempo real.',
         intro: `Sistema de gestión de buques pesqueros. En él se llevan a cabo distintas tareas, como el armado de la tripulación y el parte de producción del barco. A su vez, con estos datos, se generan distintos reportes diarios. 
 

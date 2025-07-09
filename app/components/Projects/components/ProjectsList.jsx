@@ -4,9 +4,10 @@ import Image from 'next/image';
 import CustomButton from '../../CustomButton/customButton';
 import { useOutsideClick } from '@/app/hooks/use-outside-click';
 import ProjectCard from './ProjectCard';
-import { ModalProject } from './ModalProject';
+import { ModalProject } from './ProjectDetails/ModalProject';
+import { ProjectsData } from '@/data/projectsData';
 
-export default function ExpandibleCard({ ProjectsData }) {
+export default function ProjectsList() {
     const [active, setActive] = useState(null);
     const ref = useRef(null);
     const id = useId();
@@ -31,7 +32,8 @@ export default function ExpandibleCard({ ProjectsData }) {
     useOutsideClick(ref, () => setActive(null));
 
     return (
-        <>
+        <section className="m-auto">
+            {/* //* Modal de cada proyecto. Active guarda la referencia del proyecto seleccionado. */}
             <AnimatePresence>
                 {active && typeof active === 'object' ? (
                     <div className="fixed inset-0 grid place-items-center z-[100]">
@@ -58,19 +60,20 @@ export default function ExpandibleCard({ ProjectsData }) {
                         <motion.div
                             layoutId={`card-${active.title}-${id}`}
                             ref={ref}
-                            className="w-full max-w-[1400px] overflow-x-hidden outline-none"
+                            className="w-full max-w-[1750px] overflow-x-hidden outline-none"
                         >
                             <ModalProject active={active} id={id} />
                         </motion.div>
                     </div>
                 ) : null}
             </AnimatePresence>
+
             <ul className="w-full flex flex-col space-y-20">
                 {ProjectsData.map((project, index) => (
                     <ProjectCard key={index} project={project} id={id} setActive={setActive} />
                 ))}
             </ul>
-        </>
+        </section>
     );
 }
 

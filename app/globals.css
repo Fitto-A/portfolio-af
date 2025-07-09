@@ -68,3 +68,11 @@ background: radial-gradient(at center bottom, #1D2435, #141924);
 /* .bg-card-gradient{
   background: linear-gradient(#141924, #141924) padding-box, linear-gradient(var(--angle), rgba(54,63,89,1) 13%, rgba(56,171,163,1) 24%, rgba(54,63,89,1) 35%, rgba(54,63,89,1) 62%, rgba(56,171,163,1) 74%, rgba(54,63,89,1) 86%, rgba(54,63,89,1) 100%) border-box;
 } */
+
+
+.bg-reflection{
+  background-image: linear-gradient(0deg, transparent 0%, transparent 60%,rgba(54,63,89, 0.07) 60%, rgba(54,63,89, 0.07) 93%,transparent 93%, transparent 100%),linear-gradient(135deg, transparent 0%, transparent 55%,rgba(54,63,89, 0.07) 55%, rgba(54,63,89, 0.07) 84%,transparent 84%, transparent 100%),linear-gradient(0deg, transparent 0%, transparent 80%,rgba(54,63,89, 0.07) 80%, rgba(54,63,89, 0.07) 94%,transparent 94%, transparent 100%),linear-gradient(90deg, rgb(20,25,36),rgb(20,25,36));
+}
+.bg-reflection-2{
+  background-image: linear-gradient(348deg, transparent 0%, transparent 76%,rgba(54,63,89, 0.05) 76%, rgba(54,63,89, 0.05) 93%,transparent 93%, transparent 100%),linear-gradient(150deg, transparent 0%, transparent 10%,rgba(54,63,89, 0.05) 10%, rgba(54,63,89, 0.05) 74%,transparent 74%, transparent 100%),linear-gradient(68deg, transparent 0%, transparent 36%,rgba(54,63,89, 0.05) 36%, rgba(54,63,89, 0.05) 47%,transparent 47%, transparent 100%),linear-gradient(199deg, transparent 0%, transparent 37%,rgba(54,63,89, 0.05) 37%, rgba(54,63,89, 0.05) 47%,transparent 47%, transparent 100%),linear-gradient(90deg, rgb(20,25,36),rgb(20,25,36));
+}

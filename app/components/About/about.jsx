@@ -7,7 +7,7 @@ import CustomRoundedLink from '../CustomRoundedLink/CustomRoundedLink';
 
 export default function About() {
     return (
-        <section className=" h-fit bg-gradient-about flex flex-row items-center py-12">
+        <section className="h-fit bg-gradient-about flex flex-row items-center py-12">
             <article className="flex md:flex-row flex-col w-full lg:space-x-20 space-x-0 items-center justify-center m-auto h-full p-20">
                 <div className="flex flex-col space-y-2 relative">
                     <span className="flex lg:h-[200px] lg:w-[200px] h-[120px] w-[120px] m-auto rounded-full ">
