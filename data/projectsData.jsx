@@ -4,20 +4,23 @@ import ArmadoDeRoles from '@/assets/gedef/galeria/Armado de roles - GEDEF.jpg';
 import ArmadoDeTripulacion from '@/assets/gedef/galeria/Armado de tripulación - GEDEF.jpg';
 import DetallesMarea from '@/assets/gedef/galeria/Detalles de marea finalizada - GEDEF.jpg';
 import EditarFrancos from '@/assets/gedef/galeria/Editar francos - GEDEF.jpg';
-import FormPP from '@/assets/gedef/galeria/Formulario parte de pesca - GEDEF.jpg';
 import PartesPesca from '@/assets/gedef/galeria/Partes de pesca de marea - GEDEF.jpg';
 import KPI from '@/assets/gedef/galeria/Reportes interfaz - GEDEF.jpg';
 import KPI2 from '@/assets/gedef/galeria/Reportes interfaz 2 - GEDEF.jpg';
 
 // GEDEF
 import GedefShutter from '@/assets/gedef/gedef-login-test2.jpg';
-import GedefPortada from '@/assets/gedef/Gedef-Homepage.png';
+import GedefPortada from '@/assets/gedef/Gedef-Homepage.jpg';
 import GedefMobile from '@/assets/gedef/gedef-mobile-01.png';
 import GedefShutterMobile from '@/assets/gedef/gedefMobile.jpg';
 import Welcome from '@/assets/gedef/welcome.webp';
 import GestionMareas from '@/assets/gedef/gestion-mareas.jpg';
 import DetailsMarea from '@/assets/gedef/details.jpg';
 import Contexto from '@/assets/gedef/Contexto-y-problema-resuelto.jpg';
+import GedefArmadoMyD from '@/assets/gedef/Armado-mobile-y-desktop.png';
+import GedefHomeMobile from '@/assets/gedef/galeria/Gedef-homepage-mobile.png';
+import GedefArmadoMobile from '@/assets/gedef/galeria/Gedef-armado-mobile.png';
+import GedefPartePesca from '@/assets/gedef/galeria/Gedef-parte-pesca.jpg';
 
 // SIRIUS
 import SiriusPortada from '@/assets/sirius/portada-sirius.jpg';
@@ -25,7 +28,17 @@ import SiriusPortada from '@/assets/sirius/portada-sirius.jpg';
 export const ProjectsData = [
     {
         id: 1,
-        images: [ArmadoDeRoles, ArmadoDeTripulacion, DetallesMarea, EditarFrancos, FormPP, PartesPesca, KPI, KPI2],
+        images: [
+            GedefHomeMobile,
+            EditarFrancos,
+            KPI2,
+            GedefPartePesca,
+            PartesPesca,
+            KPI,
+            GedefArmadoMobile,
+            GedefHomeMobile,
+            GedefPartePesca,
+        ],
         shutter: GedefPortada,
         shutter2: Welcome,
         title: 'GEDEF',
@@ -48,7 +61,7 @@ export const ProjectsData = [
                 GEDEF resolvió estos inconvenientes al centralizar toda la información en una base de datos unificada y permitir que tanto los buques como el personal en tierra accedan y gestionen los datos en tiempo real.
 
                 `,
-                image: Contexto,
+                image: GedefArmadoMyD,
             },
             {
                 title: 'Mi Rol en el Proyecto:',
@@ -98,12 +111,9 @@ export const ProjectsData = [
 
         En este proyecto, estuve a cargo del desarrollo, tanto del front como del backend. Además, formé parte de la planificación, el armado de la base de datos y el armado de distintos reportes.
         `,
-        description: `Con este proyecto pude mejorar mis habilidades con React y además adentrarme en el mundo del backend con .Net. Se buscó una aplicación responsive y con interfaces intuitivas. 
+        description: `Con este proyecto, iniciado en el año 2022,  pude mejorar mis habilidades con React y adentrarme más en el mundo del backend con .Net y SQL. Se buscó una aplicación responsive y con interfaces intuitivas.
 
-        Uno de los mayores desafíos del desarrollo, fue el ir adaptándolo a los distintos cambios que se fueron dando. Si bien hubo una planificación previa, se fueron agregando nuevas funcionalidades, lo que hizo que se cambie la forma de realizar algunas gestiones dentro de la aplicación o, que se modifiquen ciertas secciones.
-        
-
-        `,
+        GEDEF es una aplicación desarrollada para optimizar la gestión de buques de pesca dentro de una empresa del sector.`,
         //         Como resultado, el sistema abarca: el armado de la flota (tripulantes embarcados y sus roles dentro del barco), los partes de pesca (registro de pesca diario), el acta de descarga (registro de la pesca descargada en puerto), una sección de rrhh (permite distintas gestiones de cada uno de los tripulantes, como los viáticos, el sueldo y los francos) y una sección de reportes (gráficos y tablas con datos de pesca por buque).
 
         // description: `Armado de flota y registro de pesca de buques pesqueros. Gestión de distintos reportes dinámicos. Entre otras funcionalidades. Armado de flota y registro de pesca de buques pesqueros.
