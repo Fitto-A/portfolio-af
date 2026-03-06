@@ -35,6 +35,11 @@
   
   .bg-gradient{
     background-image: repeating-linear-gradient(45deg, rgba(192,197,216, 0.02) 0px, rgba(192,197,216, 0.02) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.02) 11px, rgba(192,197,216, 0.02) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(90deg, rgba(192,197,216, 0.02) 0px, rgba(192,197,216, 0.02) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.02) 11px, rgba(192,197,216, 0.02) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(0deg, rgba(192,197,216, 0.02) 0px, rgba(192,197,216, 0.02) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.02) 11px, rgba(192,197,216, 0.02) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(135deg, rgba(192,197,216, 0.02) 0px, rgba(192,197,216, 0.02) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.02) 11px, rgba(192,197,216, 0.02) 12px,transparent 12px, transparent 32px),linear-gradient(90deg, rgb(29,36,53),rgb(14,18,26));
+/* 
+    background-image: radial-gradient(circle at center center, rgba(56,171,163, 0.16),rgb(29,36,53)),repeating-linear-gradient(135deg, rgb(29,36,53) 0px, rgb(29,36,53) 1px,transparent 1px, transparent 4px),repeating-linear-gradient(45deg, rgb(39,45,63) 0px, rgb(39,45,63) 5px,transparent 5px, transparent 6px),linear-gradient(90deg, rgb(29,36,53),rgb(29,36,53)); */
+
+
+
     /* background-image: repeating-linear-gradient(45deg, rgba(192,197,216, 0.01) 0px, rgba(192,197,216, 0.01) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.01) 11px, rgba(192,197,216, 0.01) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(90deg, rgba(192,197,216, 0.01) 0px, rgba(192,197,216, 0.01) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.01) 11px, rgba(192,197,216, 0.01) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(0deg, rgba(192,197,216, 0.01) 0px, rgba(192,197,216, 0.01) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.01) 11px, rgba(192,197,216, 0.01) 12px,transparent 12px, transparent 32px),repeating-linear-gradient(135deg, rgba(192,197,216, 0.01) 0px, rgba(192,197,216, 0.01) 1px,transparent 1px, transparent 11px,rgba(192,197,216, 0.01) 11px, rgba(192,197,216, 0.01) 12px,transparent 12px, transparent 32px),linear-gradient(90deg, rgb(29,36,53),rgb(14,18,26));   */
   }
   /* .bg-gradient{
