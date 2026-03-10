@@ -1,12 +1,8 @@
 'use client';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import '@/app/globals.css';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { animate, motion, useMotionValue, useTransform } from 'framer-motion';
 import LogoImage from '../../assets/monogramaAF2.svg';
-import { PiArrowLeftThin, PiArrowRightThin } from 'react-icons/pi';
-import { SlArrowDown } from 'react-icons/sl';
-import { IoIosArrowDown } from 'react-icons/io';
-import ProjectHomePart from './ProjectHomePart/projectHomePart';
 import { HomeProjects as data } from '@/data/data';
 import ProjectHomePartResponsive from './ProjectHomePart/projectHomePartResponsive';
 import { PiHandGrabbing } from 'react-icons/pi';
@@ -30,9 +26,18 @@ function useWindowSize() {
 
 export default function HeroSection() {
     const [grabIndicator, setGrabIndicator] = useState(true);
+    const [nudgeKey, setNudgeKey] = useState(0);
     const [width, height] = useWindowSize();
     const x = useMotionValue(0);
     const y = useMotionValue(0);
+
+    useEffect(() => {
+        if (!grabIndicator) return;
+        const interval = setInterval(() => {
+            setNudgeKey((prev) => prev + 1);
+        }, 10000);
+        return () => clearInterval(interval);
+    }, [grabIndicator]);
 
     // Rango para que elementos cambien su opacidad. Cambian los que usan esta prop en style
     // Rangos [left, top, center, bottom, right]
@@ -58,11 +63,23 @@ export default function HeroSection() {
     const opacityCenter = useTransform(width > 1200 ? x : y, xInput, rangeOpacityCenter);
     const opacityRight = useTransform(width > 1200 ? x : y, xInput, rangeOpacityRight);
 
-    useEffect(() => {
-        if (x.current !== 0 && grabIndicator) {
-            setGrabIndicator(false);
-        }
-    }, [x, y, grabIndicator]);
+    const handleDragEnd = () => {
+        if (grabIndicator) setGrabIndicator(false);
+    };
+
+    const handleArrowLeft = () => {
+        setGrabIndicator(false);
+        const motionVal = width > 1200 ? x : y;
+        const target = width > 1200 ? -500 : -250;
+        animate(motionVal, target, { type: 'spring', stiffness: 80, damping: 20 });
+    };
+
+    const handleArrowRight = () => {
+        setGrabIndicator(false);
+        const motionVal = width > 1200 ? x : y;
+        const target = width > 1200 ? 500 : 250;
+        animate(motionVal, target, { type: 'spring', stiffness: 80, damping: 20 });
+    };
 
     const checkIntersection = (logoElement, textElement) => {
         if (!logoElement || !textElement) return false;
@@ -109,7 +126,7 @@ export default function HeroSection() {
                     )}
                 </motion.div>
                 <motion.div style={{ opacity: opacityCenter }} className=" h-screen z-20 2xl:col-span-1 ">
-                    <HeroDescription />
+                    <HeroDescription onArrowLeft={handleArrowLeft} onArrowRight={handleArrowRight} />
                 </motion.div>
                 <motion.div
                     style={{ opacity: opacityRight }}
@@ -143,20 +160,30 @@ export default function HeroSection() {
                               bottom: 250,
                           }
                 }
+                onDragEnd={handleDragEnd}
             >
-                {/* // ! LOGO */}
-                <LogoImage onClick={() => setGrabIndicator(false)} className="opacity-40 hover:opacity-100 logo-svg" />
-                {grabIndicator && (
-                    <span className="absolute flex h-6 w-6 -ml-4 mb-4">
-                        <span className="animate-ping-slow absolute inline-flex h-full w-full rounded-full bg-orange opacity-75"></span>
-                        <PiHandGrabbing className="relative inline-flex text-2xl text-white m-auto" />
-                    </span>
-                )}
-
-                {/* <h1 className="text-4xl text-white">
-                    {height};{width}
-                </h1> */}
-                {/* <Image src={LogoImage} width={500} alt="Logo AF" /> */}
+                <motion.div
+                    key={nudgeKey}
+                    className="w-full h-full flex justify-center items-end relative"
+                    animate={{ x: [0, -12, 14, -2, 0] }}
+                    transition={{
+                        duration: 1.5,
+                        ease: [0.25, 0.1, 0.25, 1],
+                        times: [0, 0.2, 0.4, 0.65, 0.85, 1],
+                        delay: nudgeKey === 0 ? 0.8 : 0,
+                    }}
+                >
+                    <LogoImage
+                        onClick={() => setGrabIndicator(false)}
+                        className="opacity-40 hover:opacity-100 logo-svg"
+                    />
+                    {grabIndicator && (
+                        <span className="absolute flex h-6 w-6 -ml-4 mb-4">
+                            <span className="animate-ping-slow absolute inline-flex h-full w-full rounded-full bg-orange opacity-75"></span>
+                            <PiHandGrabbing className="relative inline-flex text-2xl text-white m-auto" />
+                        </span>
+                    )}
+                </motion.div>
             </motion.div>
         </>
     );
