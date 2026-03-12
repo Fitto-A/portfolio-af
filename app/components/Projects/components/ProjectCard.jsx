@@ -3,8 +3,11 @@ import React from 'react';
 import CustomButton from '../../CustomButton/customButton';
 import { motion } from 'framer-motion';
 import TechnologiesList from './TechnologiesList';
+import { ExternalLink } from 'lucide-react';
 
 export default function ProjectCard({ project, id, setActive }) {
+    //! layoutId: TRANCICION DE CARD A MODAL.
+
     return (
         <motion.div
             layoutId={`card-${project.title}-${id}`}
@@ -31,11 +34,27 @@ export default function ProjectCard({ project, id, setActive }) {
                             {project.description}
                         </p>
                     </motion.div>
-                    <div className="flex flex-row w-full justify-between items-center 2xl:max-w-xl">
-                        <div className="w-fit whitespace-nowrap flex-nowrap mr-8">
-                            <CustomButton onClick={() => setActive(project)}>Ver Más</CustomButton>
+
+                    <div className="flex flex-col items-start justify-start w-full space-y-4 ">
+                        {project.link && (
+                            <div className="whitespace-nowrap  w-full justify-start  flex flex-row items-center 2xl:max-w-xl">
+                                {/* <div className="absolute top-0 left-0 w-full h-full bg-orange opacity-50 z-0"></div> */}
+                                <button
+                                    onClick={() => window.open(project.link, '_blank')}
+                                    className="bg-transparent text-orange text-sm hover:text-green transition-all duration-500 flex flex-row items-center"
+                                >
+                                    Ver Sitio <ExternalLink className="w-4 h-4 ml-1" />
+                                </button>
+                                {/* <CustomButton onClick={() => window.open(project.link, '_blank')}>Ver Sitio</CustomButton> */}
+                            </div>
+                        )}
+
+                        <div className="flex flex-row w-full justify-between items-center 2xl:max-w-xl">
+                            <div className="w-fit whitespace-nowrap flex-nowrap mr-8">
+                                <CustomButton onClick={() => setActive(project)}>Ver Más</CustomButton>
+                            </div>
+                            <TechnologiesList technologies={project.technologies} />
                         </div>
-                        <TechnologiesList technologies={project.technologies} />
                     </div>
                 </section>
 

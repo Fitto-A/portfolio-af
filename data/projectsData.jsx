@@ -25,7 +25,45 @@ import GedefPartePesca from '@/assets/gedef/galeria/Gedef-parte-pesca.jpg';
 // SIRIUS
 import SiriusPortada from '@/assets/sirius/portada-sirius.jpg';
 
+//WEB GRUPO
+import WebGrupoVerazHero from '@/assets/webGrupoVeraz/Hero.png';
+import WebGrupoPesca from '@/assets/webGrupoVeraz/Pesca.png';
+
 export const ProjectsData = [
+    {
+        id: 0,
+        images: [],
+        shutter: WebGrupoVerazHero,
+        shutter2: WebGrupoPesca,
+        title: 'Web Grupo Veraz',
+        subtitle: '',
+        intro: '',
+        link: 'https://grupoveraz.com.ar',
+        description: `Rediseño y desarrollo del sitio web corporativo del Grupo Veraz, un grupo integrado de la industria pesquera y naval.
+
+        El proyecto se centró en la creación de una plataforma visual moderna capaz de comunicar las operaciones, la historia y el ecosistema industrial de la empresa a lo largo de toda la cadena de valor de la pesca.
+        `,
+        overview: `
+        Rediseño y desarrollo completo del sitio web institucional del Grupo Veraz, un grupo empresarial integrado en la industria pesquera y naval Argentina. El objetivo del proyecto fue construir una plataforma moderna capaz de comunicar la magnitud del ecosistema productivo de la empresa, incluyendo sus operaciones de captura, elaboración, industria naval y distribución.
+        `,
+        overview2: `
+        El sitio fue diseñado con un enfoque visual fuerte, utilizando imágenes impactantes y de gran calidad, transiciones modernas y una estructura narrativa que recorre la historia, la actividad y la proyección futura del grupo. La experiencia busca transmitir el universo operativo de la empresa y su presencia en toda la cadena de valor de la industria pesquera.
+        `,
+        keyContributions: [
+            'Website architecture and UX design',
+            'Visual layout and interaction design',
+            'Frontend development',
+            'Content structure and storytelling',
+        ],
+        technologies: ['React', 'Next js', 'Tailwind', 'Gsap'],
+        overviewVideo: {
+            url: '/videos/WebDashboardVideo.mp4',
+        },
+        overviewVideo2: {
+            url: '/videos/WebAboutVideo.mp4',
+        },
+    },
+
     {
         id: 1,
         images: [
