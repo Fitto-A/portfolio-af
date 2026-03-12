@@ -1,8 +1,7 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {};
+const withNextIntl = require('next-intl/plugin')();
 
-// module.exports = nextConfig
-module.exports = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
     images: {
         domains: ['assets.aceternity.com'],
     },
@@ -58,12 +57,6 @@ module.exports = {
     //     return config;
     // },
 
-    // KONVA
-    // webpack: (config) => {
-    //     config.resolve.alias = {
-    //         ...config.resolve.alias,
-    //         konva: path.resolve(__dirname, 'node_modules/konva'),
-    //     };
-    //     return config;
-    // },
 };
+
+module.exports = withNextIntl(nextConfig);

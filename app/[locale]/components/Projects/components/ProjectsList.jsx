@@ -1,16 +1,19 @@
+'use client';
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import Image from 'next/image';
-import CustomButton from '../../CustomButton/customButton';
 import { useOutsideClick } from '@/app/hooks/use-outside-click';
 import ProjectCard from './ProjectCard';
 import { ModalProject } from './ProjectDetails/ModalProject';
-import { ProjectsData } from '@/data/projectsData';
+import { ProjectsData, getProjectsWithTranslations } from '@/data/projectsData';
+import { useTranslations } from 'next-intl';
 
 export default function ProjectsList() {
     const [active, setActive] = useState(null);
     const ref = useRef(null);
     const id = useId();
+    const t = useTranslations();
+    const projectsTranslations = t.raw('projectsData');
+    const projects = getProjectsWithTranslations(ProjectsData, projectsTranslations);
 
     useEffect(() => {
         function onKeyDown(event) {
@@ -33,25 +36,15 @@ export default function ProjectsList() {
 
     return (
         <section className="m-auto">
-            {/* //* Modal de cada proyecto. Active guarda la referencia del proyecto seleccionado. */}
             <AnimatePresence>
                 {active && typeof active === 'object' ? (
                     <div className="fixed inset-0 grid place-items-center z-[100]">
                         <motion.button
                             key={`button-${active.title}-${id}`}
                             layout
-                            initial={{
-                                opacity: 0,
-                            }}
-                            animate={{
-                                opacity: 1,
-                            }}
-                            exit={{
-                                opacity: 0,
-                                transition: {
-                                    duration: 0.05,
-                                },
-                            }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0, transition: { duration: 0.05 } }}
                             className="flex absolute top-2 right-2 lg:hidden items-center justify-center bg-white rounded-full h-6 w-6"
                             onClick={() => setActive(null)}
                         >
@@ -69,7 +62,7 @@ export default function ProjectsList() {
             </AnimatePresence>
 
             <ul className="w-full flex flex-col space-y-20">
-                {ProjectsData.map((project, index) => (
+                {projects.map((project, index) => (
                     <ProjectCard key={index} project={project} id={id} setActive={setActive} />
                 ))}
             </ul>
@@ -80,18 +73,9 @@ export default function ProjectsList() {
 export const CloseIcon = () => {
     return (
         <motion.svg
-            initial={{
-                opacity: 0,
-            }}
-            animate={{
-                opacity: 1,
-            }}
-            exit={{
-                opacity: 0,
-                transition: {
-                    duration: 0.05,
-                },
-            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.05 } }}
             width="24"
             height="24"
             viewBox="0 0 24 24"

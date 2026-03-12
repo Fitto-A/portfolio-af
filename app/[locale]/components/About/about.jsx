@@ -1,11 +1,15 @@
+'use client';
 import Image from 'next/image';
 import React from 'react';
 import { AboutData } from '@/data/data';
 import { FiGithub } from 'react-icons/fi';
 import { FaLinkedinIn } from 'react-icons/fa';
 import CustomRoundedLink from '../CustomRoundedLink/CustomRoundedLink';
+import { useTranslations } from 'next-intl';
 
 export default function About() {
+    const t = useTranslations('about');
+
     return (
         <section className="h-fit bg-gradient-about flex flex-row items-center py-12">
             <article className="flex md:flex-row flex-col w-full lg:space-x-20 space-x-0 items-center justify-center m-auto h-full p-20">
@@ -27,7 +31,7 @@ export default function About() {
                     </span>
                 </div>
                 <p className="text-black-100 md:text-lg text-base whitespace-pre-line max-w-xl text-left ">
-                    {AboutData.description}
+                    {t('description')}
                 </p>
             </article>
         </section>

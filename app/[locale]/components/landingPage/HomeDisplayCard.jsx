@@ -3,10 +3,12 @@ import React, { useRef } from 'react';
 import CustomButton from '../CustomButton/customButton';
 import Image from 'next/image';
 import { GlowingEffect } from '@/components/customComponents/GlowingEffect';
+import { useTranslations } from 'next-intl';
 
 export default function HomeDisplayCard({ data, reverse = false }) {
     const textRef = useRef(null);
     const cardRef = useRef(null);
+    const t = useTranslations('ui');
 
     const { title, image1, image2, subtitle, description, technologiesAbbreviated, role } = data;
 
@@ -16,8 +18,8 @@ export default function HomeDisplayCard({ data, reverse = false }) {
                 <div className={`flex flex-col 2xl:flex-col h-full gap-6 ${reverse ? '2xl:flex-row-reverse' : ''}`}>
                     <div className="flex flex-col justify-between 2xl:w-full">
                         <div className={`flex flex-row space-x-8 ${reverse ? 'justify-end' : 'justify-start'}`}>
-                            <CustomButton>About</CustomButton>
-                            <CustomButton>Proyectos</CustomButton>
+                            <CustomButton>{t('about')}</CustomButton>
+                            <CustomButton>{t('projects')}</CustomButton>
                         </div>
                     </div>
                     <section

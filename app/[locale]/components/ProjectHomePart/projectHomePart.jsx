@@ -1,10 +1,13 @@
+'use client';
 import React from 'react';
 import { motion } from 'framer-motion';
 import CustomButton from '../CustomButton/customButton';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
 export default function ProjectHomePart({ data, reverse }) {
     const { title, image1, image2, subtitle, description, technologies } = data;
+    const t = useTranslations('ui');
 
     return (
         <>
@@ -17,8 +20,8 @@ export default function ProjectHomePart({ data, reverse }) {
                             }`}
                         >
                             <div className="flex flex-row space-x-4">
-                                <CustomButton>About</CustomButton>
-                                <CustomButton>Proyectos</CustomButton>
+                                <CustomButton>{t('about')}</CustomButton>
+                                <CustomButton>{t('projects')}</CustomButton>
                             </div>
                         </div>
                     </article>
@@ -56,7 +59,7 @@ export default function ProjectHomePart({ data, reverse }) {
                         <div
                             className={`pb-6 flex relative w-full px-8  ${reverse ? ' justify-end' : 'justify-start'}`}
                         >
-                            <CustomButton>Ver más detalles</CustomButton>
+                            <CustomButton>{t('viewDetails')}</CustomButton>
                         </div>
                         <div
                             className={`flex items-center w-full h-full ${reverse ? 'flex-row-reverse ' : 'flex-row'} `}
@@ -65,7 +68,6 @@ export default function ProjectHomePart({ data, reverse }) {
                                 src={image2}
                                 height={400}
                                 width={768}
-                                // style={{ objectFit: 'fill' }}
                                 alt=""
                                 className="flex bottom-0"
                             />

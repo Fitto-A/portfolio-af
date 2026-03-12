@@ -1,10 +1,13 @@
+'use client';
 import React from 'react';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import CustomButton from '../CustomButton/customButton';
+import { useTranslations } from 'next-intl';
 
 export default function ProjectHomePartResponsive({ data, reverse }) {
     const { title, image1, image2, subtitle, description, technologies } = data;
+    const t = useTranslations('ui');
 
     return (
         <>
@@ -46,7 +49,7 @@ export default function ProjectHomePartResponsive({ data, reverse }) {
                                     reverse ? ' justify-start ' : 'justify-start'
                                 }`}
                             >
-                                <CustomButton>Ver más detalles</CustomButton>
+                                <CustomButton>{t('viewDetails')}</CustomButton>
                             </div>
                         </article>
 
@@ -59,7 +62,6 @@ export default function ProjectHomePartResponsive({ data, reverse }) {
                                 src={image2}
                                 height={400}
                                 width={768}
-                                // style={{ objectFit: 'fill' }}
                                 alt=""
                                 className="flex bottom-0"
                             />
@@ -71,8 +73,8 @@ export default function ProjectHomePartResponsive({ data, reverse }) {
                         }`}
                     >
                         <div className="flex flex-row justify-end space-x-4">
-                            <CustomButton>About</CustomButton>
-                            <CustomButton>Proyectos</CustomButton>
+                            <CustomButton>{t('about')}</CustomButton>
+                            <CustomButton>{t('projects')}</CustomButton>
                         </div>
                     </section>
                 </div>

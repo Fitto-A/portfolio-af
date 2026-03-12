@@ -6,7 +6,7 @@ import { cn } from '@/app/lib/utils';
 import Image from 'next/image';
 import { Check, CircleDashed, CircleDotDashed, Disc2 } from 'lucide-react';
 import { useTransform } from 'framer-motion';
-import TechnologiesList from '@/app/components/Projects/components/TechnologiesList';
+import TechnologiesList from '@/app/[locale]/components/Projects/components/TechnologiesList';
 
 export const ScrollReveal = ({ content, contentClassName, active, id }) => {
     const [activeCard, setActiveCard] = React.useState(0);
