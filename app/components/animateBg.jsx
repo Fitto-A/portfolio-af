@@ -11,6 +11,8 @@ import { HomeProjects as data } from '@/data/data';
 import ProjectHomePartResponsive from './ProjectHomePart/projectHomePartResponsive';
 import { PiHandGrabbing } from 'react-icons/pi';
 import LeftCard from './landingPage/LeftCard';
+import HomepageTitle from '../homepage/components/HomepageTitle';
+import LogoAnimation from '../homepage/components/LogoAnimation';
 
 // Check windows size on page load
 function useWindowSize() {
@@ -107,29 +109,8 @@ export default function AnimateBg() {
                         <>{data && <ProjectHomePartResponsive data={data[0]} reverse={false} />}</>
                     )}
                 </motion.div>
-                <motion.div
-                    style={{ opacity: opacityCenter }}
-                    className=" h-screen z-20 lg:col-span-1 grid grid-rows-3 gap-0"
-                >
-                    <div className="flex w-full items-center m-auto justify-between"></div>
-                    <div className="flex w-[100%] lg:w-full items-center m-auto h-full rotate-90 lg:rotate-0 -mt-[23rem] lg:-mt-8 justify-between">
-                        <div className="h-full flex items-end lg:items-center">
-                            <PiArrowLeftThin className="text-7xl text-black-300" />
-                        </div>
-                        <div className="h-full flex items-start lg:items-center">
-                            <PiArrowRightThin className="text-7xl text-black-300" />
-                        </div>
-                    </div>
-                    <div className="w-full flex flex-col absolute lg:relative justify-center items-center mt-[23rem] lg:mt-0 b-black-200 ">
-                        <div className="w-full flex flex-col items-center space-y-2">
-                            <h1 className="text-5xl font-bold text-green ">Agustin Fittipaldi</h1>
-                            <h2 className="text-3xl text-black-300 center font-sans">Software Developer</h2>
-                        </div>
-                        <span>
-                            <SlArrowDown className="text-2xl text-black-300 mt-8" />
-                        </span>
-                    </div>
-                </motion.div>
+
+                <HomepageTitle opacityCenter={opacityCenter} />
                 <motion.div
                     style={{ opacity: opacityRight }}
                     className="backdrop-blur-sm shadow-2xl h-screen z-20 lg:col-span-2 flex flex-col justify-between gap-0 absolute lg:relative "
@@ -141,41 +122,13 @@ export default function AnimateBg() {
                     )}
                 </motion.div>
             </motion.div>
-            <motion.div
-                className="h-48 w-48 -mt-28 bg-transparent flex rounded-md absolut cursor-grab active:cursor-grabbing m-auto z-50 absolute justify-center items-end -mb-[36px] -mr-[26px]"
-                drag
-                style={width > 1500 ? { x } : { y }}
-                // dragDirectionLock={false}
-                dragConstraints={
-                    width > 1500
-                        ? {
-                              top: -100,
-                              left: -500,
-                              right: 500,
-                              bottom: 100,
-                          }
-                        : {
-                              top: -250,
-                              left: -50,
-                              right: 50,
-                              bottom: 250,
-                          }
-                }
-            >
-                {/* // ! LOGO */}
-                <LogoImage onClick={() => setGrabIndicator(false)} className="opacity-40 hover:opacity-100 logo-svg" />
-                {grabIndicator && (
-                    <span className="absolute flex h-6 w-6 -ml-4 mb-4">
-                        <span className="animate-ping-slow absolute inline-flex h-full w-full rounded-full bg-orange opacity-75"></span>
-                        <PiHandGrabbing className="relative inline-flex text-2xl text-white m-auto" />
-                    </span>
-                )}
-
-                {/* <h1 className="text-4xl text-white">
-                    {height};{width}
-                </h1> */}
-                {/* <Image src={LogoImage} width={500} alt="Logo AF" /> */}
-            </motion.div>
+            <LogoAnimation
+                width={width}
+                x={x}
+                y={y}
+                setGrabIndicator={setGrabIndicator}
+                grabIndicator={grabIndicator}
+            />
         </>
     );
 }
