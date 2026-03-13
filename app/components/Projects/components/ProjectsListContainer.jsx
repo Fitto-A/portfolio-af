@@ -5,8 +5,8 @@ import { BackgroundGradientAnimation } from '@/components/customComponents/BgGra
 
 export default function ProjectsListContainer() {
     return (
-        <main className="bg-reflection-2 border border-black-200 p-12 overflow-x-hidden max-w-7xl m-auto m-8">
-            <h1 className="text-lg text-black-300 text-center w-full font-sans mb-12">PROYECTOS SELECCIONADOS</h1>
+        <main className="bg-reflection-2 border border-black-200 p-12 overflow-x-hidden 2xl:max-w-[1400px] max-w-7xl m-auto ">
+            <h1 className="text-black-300 text-2xl font-medium text-center w-full mb-8">PROYECTOS SELECCIONADOS</h1>
             <ProjectsList />
         </main>
     );

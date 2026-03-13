@@ -28,7 +28,7 @@ export const ProjectDetailsCotainer = ({ images, className }) => {
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-10 py-40 px-10"
                 ref={gridRef}
             >
-                <div className="grid gap-10">
+                <div className="grid gap-x-10 gap-y-20">
                     {firstPart.map((el, idx) => (
                         <motion.div
                             // Apply the translateY motion value here
@@ -45,7 +45,7 @@ export const ProjectDetailsCotainer = ({ images, className }) => {
                         </motion.div>
                     ))}
                 </div>
-                <div className="grid gap-10">
+                <div className="grid gap-x-10 gap-y-28">
                     {secondPart.map((el, idx) => (
                         <motion.div style={{ y: translateSecond }} key={'grid-2' + idx}>
                             <Image
@@ -58,7 +58,7 @@ export const ProjectDetailsCotainer = ({ images, className }) => {
                         </motion.div>
                     ))}
                 </div>
-                <div className="grid gap-10">
+                <div className="grid gap-x-10 gap-y-10">
                     {thirdPart.map((el, idx) => (
                         <motion.div style={{ y: translateThird }} key={'grid-3' + idx}>
                             <Image
