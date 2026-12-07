@@ -21,7 +21,8 @@
         "switchLang": {
             "es": "ES",
             "en": "EN"
-        }
+        },
+        "keyContributions": "Contribuciones Principales"
     },
     "homeProjects": {
         "gedef": {
@@ -41,8 +42,7 @@
         "webGrupoVeraz": {
             "title": "Web Grupo Veraz",
             "subtitle": "",
-            "intro": "",
-            "description": "Rediseño y desarrollo del sitio web corporativo del Grupo Veraz, un grupo integrado de la industria pesquera y naval.\n\nEl proyecto se centró en la creación de una plataforma visual moderna capaz de comunicar las operaciones, la historia y el ecosistema industrial de la empresa a lo largo de toda la cadena de valor de la pesca.",
+            "intro": "Rediseño y desarrollo del sitio web corporativo del Grupo Veraz, un grupo integrado de la industria pesquera y naval.\n\nEl proyecto se centró en la creación de una plataforma visual moderna capaz de comunicar las operaciones, la historia y el ecosistema industrial de la empresa a lo largo de toda la cadena de valor de la pesca.",
             "overview": "Rediseño y desarrollo completo del sitio web institucional del Grupo Veraz, un grupo empresarial integrado en la industria pesquera y naval Argentina. El objetivo del proyecto fue construir una plataforma moderna capaz de comunicar la magnitud del ecosistema productivo de la empresa, incluyendo sus operaciones de captura, elaboración, industria naval y distribución.",
             "overview2": "El sitio fue diseñado con un enfoque visual fuerte, utilizando imágenes impactantes y de gran calidad, transiciones modernas y una estructura narrativa que recorre la historia, la actividad y la proyección futura del grupo. La experiencia busca transmitir el universo operativo de la empresa y su presencia en toda la cadena de valor de la industria pesquera.",
             "keyContributions": [
@@ -55,11 +55,9 @@
         "gedef": {
             "title": "GEDEF",
             "subtitle": "Aplicación de Gestión de flota",
-            "brief": "Aplicación para gestionar el armado y producción de buques pesqueros. Desde el armado previo a la zarpada, datos de la tripulación y el barco, hasta el parte de producción diaria en tiempo real.",
-            "intro": "Sistema de gestión de buques pesqueros. En él se llevan a cabo distintas tareas, como el armado de la tripulación y el parte de producción del barco. A su vez, con estos datos, se generan distintos reportes diarios.\n\nEn este proyecto, estuve a cargo del desarrollo, tanto del front como del backend. Además, formé parte de la planificación, el armado de la base de datos y el armado de distintos reportes.",
-            "description": "Con este proyecto, iniciado en el año 2022, pude mejorar mis habilidades con React y adentrarme más en el mundo del backend con .Net y SQL. Se buscó una aplicación responsive y con interfaces intuitivas.\n\nGEDEF es una aplicación desarrollada para optimizar la gestión de buques de pesca dentro de una empresa del sector.",
-            "description2": "Además de esto, el GEDEF cuenta con una sección de reportes hecha con Reporting Services de SQL. La cual, facilita la impresión de los distintos contratos y anexos necesarios para embarcar, (todos los datos generados automáticamente a la hora de armar una marea). También cuenta con reportes más detallados, para consultar los datos de pesca y poder comparar entre barcos, y según las fechas seleccionadas.",
-            "technologiesIntro": "El proyecto fue desarrollado con React, React Context, Material Ui y TanStack Query para el Frontend. Aunque este último, solo en algunas secciones del proyecto, las cuales fueron agregadas en versiones posteriores.\n\nPara el Backend se utilizó .Net, Entity Framework, SQL y Mailkit.",
+            "intro": "Plataforma interna utilizada para registrar buques, gestionar operaciones pesqueras y generar reportes operativos.\n\nDesarrollada principalmente por mí utilizando .NET Web API, SQL Server y React, centralizando la información de las mareas y permitiendo la gestión en tiempo real tanto desde tierra como desde los buques.",
+            "overview": "GEDEF es una plataforma interna desarrollada para gestionar la operación de buques pesqueros dentro de la empresa. El sistema permite administrar buques y su tripulación, y realizar el seguimiento de las mareas (viajes de pesca), centralizando la información operativa en una única base de datos accesible desde distintos sectores de la organización.",
+            "overview2": "La aplicación fue diseñada como una herramienta de uso diario para el personal administrativo y operativo, facilitando la gestión de datos, el control de actividad de los buques y la generación de reportes dinámicos.",
             "video": {
                 "title": "Armado de flota",
                 "description": "Es el proceso inicial dentro del GEDEF. Aquí se prepara la tripulación y otros datos que conforman la marea. Una vez activa, y de forma automática, se informan estos datos por correo. Desde la sección de Reportes se puede descargar la documentación necesaria para que el buque pueda comenzar el viaje."
@@ -86,9 +84,9 @@
         "sirius": {
             "title": "Sirius",
             "subtitle": "Sistema de gestión de horas",
-            "brief": "Aplicación para gestionar el armado y producción de buques pesqueros. Desde el armado previo a la zarpada, datos de la tripulación y el barco, hasta el parte de producción diaria en tiempo real.",
-            "intro": "Sistema de gestión de buques pesqueros. En él se llevan a cabo distintas tareas, como el armado de la tripulación y el parte de producción del barco. A su vez, con estos datos, se generan distintos reportes diarios.\n\nEn este proyecto, estuve a cargo del desarrollo, tanto del front como del backend. Además, formé parte de la planificación, el armado de la base de datos y el armado de distintos reportes.",
-            "description": ""
+            "intro": "Plataforma interna utilizada para realizar un seguimiento de las fichadas de los empleados, la asignación de sectores y tareas, y los pesos de producción en múltiples sectores de la planta.\n\nIncluye escaneo de códigos QR, integraciones de básculas, visualización de mapas de calor de la distribución de operarios y generación automática de informes.",
+            "overview": "Sirius es una plataforma interna desarrollada para gestionar el registro de horas de trabajo y la producción dentro de plantas de fileteado de pescado.\n\nEl sistema integra distintos dispositivos de control de ingreso del personal y permite a los supervisores asignar sectores y tareas durante la jornada laboral. Además, registra diversas mediciones de producción dentro de planta, como procesos de fileteado, envasado, descarga, congelado y controles de calidad, entre otros.",
+            "overview2": "Inicialmente concebido como un sistema de control horario, el proyecto evolucionó hacia una plataforma más completa que incluye módulos de registro de pesadas, reportes dinámicos e integración con un sistema externo de liquidación de sueldos."
         },
         "ventaMayorista": {
             "title": "Venta Mayorista",

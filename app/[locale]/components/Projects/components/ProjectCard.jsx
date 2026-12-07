@@ -31,9 +31,9 @@ export default function ProjectCard({ project, id, setActive }) {
                             {project.subtitle}
                         </motion.h4>
                     </div>
-                    <motion.div layoutId={`description-${project.description}-${id}`}>
+                    <motion.div layoutId={`description-${project.intro}-${id}`}>
                         <p className="font-sans text-black-100 text-sm whitespace-pre-line 2xl:max-w-xl">
-                            {project.description}
+                            {project.intro ? project.intro : project.overview}
                         </p>
                     </motion.div>
 

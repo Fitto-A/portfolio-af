@@ -9,19 +9,10 @@ module.exports = {
         container: {
             screens: {
                 sm: '640px',
-                // => @media (min-width: 640px) { ... }
-
                 md: '768px',
-                // => @media (min-width: 768px) { ... }
-
                 lg: '1024px',
-                // => @media (min-width: 1024px) { ... }
-
                 xl: '1900px',
-                // => @media (min-width: 1280px) { ... }
-
                 '2xl': '2100px',
-                // => @media (min-width: 1536px) { ... }
             },
         },
         extend: {
@@ -36,6 +27,7 @@ module.exports = {
                 'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
                 'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
             },
+            // Paleta propia sobre la de Tailwind: ojo, `black` no es negro puro (#191d29).
             colors: {
                 blue: {
                     DEFAULT: '#434d66',
@@ -152,7 +144,7 @@ module.exports = {
     plugins: [require('tailwindcss-animate'), addVariablesForColors],
 };
 
-// This plugin adds each Tailwind color as a global CSS variable, e.g. var(--gray-200).
+// Expone cada color de Tailwind como variable CSS global, por ejemplo var(--green-500).
 function addVariablesForColors({ addBase, theme }) {
     let allColors = flattenColorPalette(theme('colors'));
     let newVars = Object.fromEntries(Object.entries(allColors).map(([key, val]) => [`--${key}`, val]));

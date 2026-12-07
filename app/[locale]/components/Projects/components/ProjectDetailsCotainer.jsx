@@ -7,9 +7,10 @@ import { cn } from '@/lib/utils';
 
 export const ProjectDetailsCotainer = ({ images, className }) => {
     const gridRef = useRef(null);
+    // El parallax sigue el scroll interno de la grilla (altura fija), no el de la ventana.
     const { scrollYProgress } = useScroll({
-        container: gridRef, // remove this if your container is not fixed height
-        offset: ['start start', 'end start'], // remove this if your container is not fixed height
+        container: gridRef,
+        offset: ['start start', 'end start'],
     });
 
     const translateFirst = useTransform(scrollYProgress, [0, 1], [0, -200]);
@@ -31,7 +32,6 @@ export const ProjectDetailsCotainer = ({ images, className }) => {
                 <div className="grid gap-x-10 gap-y-20">
                     {firstPart.map((el, idx) => (
                         <motion.div
-                            // Apply the translateY motion value here
                             style={{ y: translateFirst }}
                             key={'grid-1' + idx}
                         >

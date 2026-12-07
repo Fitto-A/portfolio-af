@@ -21,7 +21,8 @@
         "switchLang": {
             "es": "ES",
             "en": "EN"
-        }
+        },
+        "keyContributions": "Key Contributions"
     },
     "homeProjects": {
         "gedef": {
@@ -41,8 +42,7 @@
         "webGrupoVeraz": {
             "title": "Web Grupo Veraz",
             "subtitle": "",
-            "intro": "",
-            "description": "Redesign and development of the corporate website for Grupo Veraz, an integrated group in the fishing and naval industry.\n\nThe project focused on creating a modern visual platform capable of communicating the company's operations, history and industrial ecosystem throughout the entire fishing value chain.",
+            "intro": "Redesign and development of the corporate website for Grupo Veraz, an integrated group in the fishing and naval industry.\n\nThe project focused on creating a modern visual platform capable of communicating the company's operations, history and industrial ecosystem throughout the entire fishing value chain.",
             "overview": "Complete redesign and development of the institutional website for Grupo Veraz, an integrated business group in the Argentine fishing and naval industry. The project's goal was to build a modern platform capable of communicating the magnitude of the company's productive ecosystem, including its capture, processing, naval industry and distribution operations.",
             "overview2": "The site was designed with a strong visual approach, using impactful and high-quality images, modern transitions and a narrative structure that covers the group's history, activity and future projection. The experience aims to convey the company's operational universe and its presence throughout the entire fishing industry value chain.",
             "keyContributions": [
@@ -60,6 +60,8 @@
             "description": "With this project, started in 2022, I was able to improve my skills with React and delve deeper into the backend world with .Net and SQL. The goal was a responsive application with intuitive interfaces.\n\nGEDEF is an application developed to optimize the management of fishing vessels within a company in the sector.",
             "description2": "Additionally, GEDEF has a reports section built with SQL Reporting Services. It facilitates the printing of various contracts and annexes required for boarding (all data automatically generated when assembling a fishing trip). It also includes more detailed reports to query fishing data and compare between vessels based on selected dates.",
             "technologiesIntro": "The project was developed with React, React Context, Material UI and TanStack Query for the Frontend. Although the latter was only used in some sections of the project, which were added in later versions.\n\nFor the Backend, .Net, Entity Framework, SQL and Mailkit were used.",
+            "overview": "GEDEF is an internal platform developed to manage the operation of fishing vessels within the company. The system handles vessels and their crews, and tracks fishing trips, centralizing operational information in a single database accessible from different areas of the organization.",
+            "overview2": "The application was designed as a daily-use tool for administrative and operational staff, making it easier to manage data, monitor vessel activity and generate dynamic reports.",
             "video": {
                 "title": "Fleet Assembly",
                 "description": "This is the initial process within GEDEF. Here the crew and other data that make up the fishing trip are prepared. Once active, this data is automatically reported by email. From the Reports section, the necessary documentation can be downloaded for the vessel to begin the voyage."
@@ -87,8 +89,10 @@
             "title": "Sirius",
             "subtitle": "Hours Management System",
             "brief": "Application for managing the assembly and production of fishing vessels. From pre-departure assembly, crew and vessel data, to daily production reports in real time.",
-            "intro": "Fishing vessel management system. Various tasks are carried out, such as crew assembly and vessel production reports. In turn, with this data, various daily reports are generated.\n\nIn this project, I was in charge of the development, both frontend and backend. Additionally, I was part of the planning, database design and report creation.",
-            "description": ""
+            "intro": "Internal platform used to track employee clock-ins, sector and task assignments, and production weights across multiple plant sectors.\n\nIncludes QR code scanning, scale integrations, heatmap visualization of worker distribution and automatic report generation.",
+            "description": "",
+            "overview": "Sirius is an internal platform developed to manage working hours and production records inside fish filleting plants.\n\nThe system integrates different staff access control devices and lets supervisors assign sectors and tasks during the workday. It also records several production measurements inside the plant, such as filleting, packing, unloading, freezing and quality control processes, among others.",
+            "overview2": "Initially conceived as a time tracking system, the project evolved into a more complete platform that includes weighing record modules, dynamic reports and integration with an external payroll system."
         },
         "ventaMayorista": {
             "title": "Wholesale Sales",

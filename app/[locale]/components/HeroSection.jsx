@@ -43,6 +43,8 @@ export default function HeroSection() {
         return () => clearInterval(interval);
     }, [grabIndicator]);
 
+    // La posición del logo arrastrado define qué columna se ve.
+    // Por encima de 1200px se arrastra en X; por debajo, en Y.
     let xInput = [-500, -200, 0, 200, 500];
     let rangeOpacityLeft = ['1', '0', '0', '0', '0'];
     let rangeOpacityCenter = ['0', '0', '1', '0', '0'];

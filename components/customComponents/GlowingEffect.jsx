@@ -23,6 +23,8 @@ const GlowingEffect = memo(
         const lastPosition = useRef({ x: 0, y: 0 });
         const animationFrameRef = useRef(0);
 
+        // Sigue al puntero escribiendo --active y --start directo en el DOM, sin re-renderizar.
+        // Al llamarse sin evento (scroll) reutiliza la última posición conocida.
         const handleMove = useCallback(
             (e) => {
                 if (!containerRef.current) return;
@@ -120,7 +122,6 @@ const GlowingEffect = memo(
                     )}
                 />
 
-                {/* Box Shadow Effect */}
                 {(useBoxShadow || useBothEffects) && (
                     <div
                         ref={boxShadowRef}
@@ -154,7 +155,6 @@ const GlowingEffect = memo(
                     </div>
                 )}
 
-                {/* Original Gradient Effect */}
                 {(!useBoxShadow || useBothEffects) && (
                     <div
                         ref={containerRef}
