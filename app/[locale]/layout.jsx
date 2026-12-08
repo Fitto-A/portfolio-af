@@ -29,7 +29,7 @@ export default function RootLayout({ children, params: { locale } }) {
     const messages = useMessages();
 
     return (
-        <html lang={locale}>
+        <html lang={locale} className="motion-safe:scroll-smooth">
             <body className={`${tajawal.className} ${inter.className}`}>
                 <NextIntlClientProvider locale={locale} messages={messages}>
                     <LanguageSwitcher />

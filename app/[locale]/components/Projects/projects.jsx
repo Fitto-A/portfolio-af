@@ -4,7 +4,7 @@ import ProjectsListContainer from './components/ProjectsListContainer';
 
 export default function Projects() {
     return (
-        <main className="bg-gradient py-24 overflow-x-hidden ">
+        <main id="projects" className="bg-gradient py-24 overflow-x-hidden ">
             <ProjectsListContainer />
         </main>
     );

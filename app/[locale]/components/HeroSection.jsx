@@ -1,177 +1,95 @@
 'use client';
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import '@/app/[locale]/globals.css';
-import { animate, motion, useMotionValue, useTransform } from 'framer-motion';
+import React from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { FiDownload, FiGithub, FiMail } from 'react-icons/fi';
+import { FaLinkedinIn } from 'react-icons/fa';
 import LogoImage from '@/assets/monogramaAF2.svg';
-import { HomeProjects, getHomeProjectsWithTranslations } from '@/data/data';
-import ProjectHomePartResponsive from './ProjectHomePart/projectHomePartResponsive';
-import { PiHandGrabbing } from 'react-icons/pi';
-import HomeDisplayCard from './landingPage/HomeDisplayCard';
-import HeroDescription from './Hero/HeroDescription';
-import { useTranslations } from 'next-intl';
+import { ContactData, CvFiles, HeroStack } from '@/data/data';
+import HeroShowcase from './Hero/HeroShowcase';
+import CustomRoundedLink from './CustomRoundedLink/CustomRoundedLink';
+import './CustomButton/customButton.scss';
 
-function useWindowSize() {
-    const [size, setSize] = useState([0, 0]);
-
-    useLayoutEffect(() => {
-        function updateSize() {
-            setSize([window.innerWidth, window.innerHeight]);
-        }
-        window.addEventListener('resize', updateSize);
-        updateSize();
-        return () => window.removeEventListener('resize', updateSize);
-    }, []);
-    return size;
-}
+// Mismo estilo que el botón 'Ver más' de las tarjetas de proyectos.
+const cardButton = 'form-btn animacion-btn p-2 text-xs rounded';
+// Los dos botones principales usan el mismo estilo, un poco más grandes.
+const actionButton = 'form-btn animacion-btn items-center gap-2 rounded px-5 py-2.5';
+const secondaryButton = `${actionButton} form-btn--muted`;
+const contactLink = 'inline-flex items-center gap-2 py-1 text-black-100 transition-colors hover:text-green';
 
 export default function HeroSection() {
-    const [grabIndicator, setGrabIndicator] = useState(true);
-    const [nudgeKey, setNudgeKey] = useState(0);
-    const [width, height] = useWindowSize();
-    const x = useMotionValue(0);
-    const y = useMotionValue(0);
-
-    const t = useTranslations();
-    const homeProjectsTranslations = t.raw('homeProjects');
-    const data = getHomeProjectsWithTranslations(HomeProjects, homeProjectsTranslations);
-
-    useEffect(() => {
-        if (!grabIndicator) return;
-        const interval = setInterval(() => {
-            setNudgeKey((prev) => prev + 1);
-        }, 10000);
-        return () => clearInterval(interval);
-    }, [grabIndicator]);
-
-    // La posición del logo arrastrado define qué columna se ve.
-    // Por encima de 1200px se arrastra en X; por debajo, en Y.
-    let xInput = [-500, -200, 0, 200, 500];
-    let rangeOpacityLeft = ['1', '0', '0', '0', '0'];
-    let rangeOpacityCenter = ['0', '0', '1', '0', '0'];
-    let rangeOpacityRight = ['0', '0', '0', '0', '1'];
-
-    if (width > 1200) {
-        xInput = [-500, -200, 0, 200, 500];
-        rangeOpacityLeft = ['1', '0', '0', '0', '0'];
-        rangeOpacityCenter = ['0', '0', '1', '0', '0'];
-        rangeOpacityRight = ['0', '0', '0', '0', '1'];
-    } else {
-        xInput = [-500, -200, 0, 200, 500];
-        rangeOpacityLeft = ['0', '1', '0', '0', '0'];
-        rangeOpacityCenter = ['0', '0', '1', '0', '0'];
-        rangeOpacityRight = ['0', '0', '0', '1', '0'];
-    }
-
-    const opacityLeft = useTransform(width > 1200 ? x : y, xInput, rangeOpacityLeft);
-    const opacityCenter = useTransform(width > 1200 ? x : y, xInput, rangeOpacityCenter);
-    const opacityRight = useTransform(width > 1200 ? x : y, xInput, rangeOpacityRight);
-
-    const handleDragEnd = () => {
-        if (grabIndicator) setGrabIndicator(false);
-    };
-
-    const handleArrowLeft = () => {
-        setGrabIndicator(false);
-        const motionVal = width > 1200 ? x : y;
-        const target = width > 1200 ? -500 : -250;
-        animate(motionVal, target, { type: 'spring', stiffness: 80, damping: 20 });
-    };
-
-    const handleArrowRight = () => {
-        setGrabIndicator(false);
-        const motionVal = width > 1200 ? x : y;
-        const target = width > 1200 ? 500 : 250;
-        animate(motionVal, target, { type: 'spring', stiffness: 80, damping: 20 });
-    };
-
-    const checkIntersection = (logoElement, textElement) => {
-        if (!logoElement || !textElement) return false;
-        const logoRect = logoElement.getBoundingClientRect();
-        const textRect = textElement.getBoundingClientRect();
-
-        return !(
-            logoRect.right < textRect.left ||
-            logoRect.left > textRect.right ||
-            logoRect.bottom < textRect.top ||
-            logoRect.top > textRect.bottom
-        );
-    };
-
-    useEffect(() => {
-        const logoElement = document.querySelector('.logo-svg');
-        const textElement = document.querySelector('h3');
-
-        const handleDrag = () => {
-            const isIntersecting = checkIntersection(logoElement, textElement);
-            const event = new CustomEvent('logoIntersection', { detail: { isIntersecting } });
-            window.dispatchEvent(event);
-        };
-
-        document.addEventListener('mousemove', handleDrag);
-        return () => document.removeEventListener('mousemove', handleDrag);
-    }, []);
+    const t = useTranslations('hero');
+    const locale = useLocale();
+    const cvUrl = CvFiles[locale];
 
     return (
-        <>
-            <motion.div className="bg-gradient opacity-100 h-screen w-screen grid grid-rows-3 2xl:grid-cols-5 gap-0 grid-cols-3">
-                <motion.div
-                    style={{ opacity: opacityLeft }}
-                    className="backdrop-blur-sm shadow-2xl h-[calc(100vh-4rem)] z-20 2xl:col-span-2 flex flex-col justify-between gap-0 relative m-8 rounded-xl border border-black-300 items-center"
-                >
-                    {width > 1200 ? (
-                        <HomeDisplayCard data={data[0]} reverse={false} />
-                    ) : (
-                        <>{data && <ProjectHomePartResponsive data={data[0]} reverse={false} />}</>
-                    )}
-                </motion.div>
-                <motion.div style={{ opacity: opacityCenter }} className=" h-screen z-20 2xl:col-span-1 ">
-                    <HeroDescription onArrowLeft={handleArrowLeft} onArrowRight={handleArrowRight} />
-                </motion.div>
-                <motion.div
-                    style={{ opacity: opacityRight }}
-                    className="backdrop-blur-sm shadow-2xl h-[calc(100vh-4rem)] z-20 2xl:col-span-2 flex flex-col justify-between gap-0 relative m-8 rounded-xl border border-black-300 items-center"
-                >
-                    {width > 1200 ? (
-                        <>{data && <HomeDisplayCard data={data[1]} reverse={true} />}</>
-                    ) : (
-                        <>{data && <ProjectHomePartResponsive data={data[1]} reverse={true} />}</>
-                    )}
-                </motion.div>
-            </motion.div>
-            <motion.div
-                className="h-48 w-48 2xl:-mt-[28rem] lg:-mt-[25rem] -mt-16 bg-transparent flex rounded-md absolut cursor-grab active:cursor-grabbing m-auto z-50 absolute justify-center items-end -mb-[36px] -mr-[26px]"
-                drag
-                style={width > 1200 ? { x } : { y }}
-                dragConstraints={
-                    width > 1200
-                        ? { top: -100, left: -500, right: 500, bottom: 100 }
-                        : { top: -250, left: -50, right: 50, bottom: 250 }
-                }
-                onDragEnd={handleDragEnd}
-            >
-                <motion.div
-                    key={nudgeKey}
-                    className="w-full h-full flex justify-center items-end relative"
-                    animate={{ x: [0, -12, 14, -2, 0] }}
-                    transition={{
-                        duration: 1.5,
-                        ease: [0.25, 0.1, 0.25, 1],
-                        times: [0, 0.2, 0.4, 0.65, 0.85, 1],
-                        delay: nudgeKey === 0 ? 0.8 : 0,
-                    }}
-                >
-                    <LogoImage
-                        onClick={() => setGrabIndicator(false)}
-                        className="opacity-40 hover:opacity-100 logo-svg"
-                    />
-                    {grabIndicator && (
-                        <span className="absolute flex h-6 w-6 -ml-4 mb-4">
-                            <span className="animate-ping-slow absolute inline-flex h-full w-full rounded-full bg-orange opacity-75"></span>
-                            <PiHandGrabbing className="relative inline-flex text-2xl text-white m-auto" />
-                        </span>
-                    )}
-                </motion.div>
-            </motion.div>
-        </>
+        <header className="bg-gradient flex min-h-screen w-full flex-col px-6 sm:px-10 lg:px-16">
+            <nav className="mx-auto flex w-full max-w-7xl min-[1440px]:max-w-[96rem] items-center gap-3 py-6 pr-24 sm:gap-4">
+                <LogoImage className="h-9 w-10 shrink-0" aria-hidden="true" />
+                <a href="#projects" className={cardButton}>
+                    {t('navProjects')}
+                </a>
+                <a href="#about" className={cardButton}>
+                    {t('navAbout')}
+                </a>
+            </nav>
+
+            <div className="mx-auto grid w-full max-w-7xl min-[1440px]:max-w-[96rem] min-[1440px]:grid-cols-[2fr_3fr] flex-1 content-center items-center gap-12 py-8 lg:grid-cols-[5fr_6fr] lg:gap-16">
+                <div className="flex min-w-0 flex-col items-start">
+                    <h1 className="text-4xl font-extrabold leading-tight text-green sm:text-5xl xl:text-6xl">
+                        {t('title')}
+                    </h1>
+                    <p className="mt-2 text-2xl font-medium text-white sm:text-3xl">{t('subtitle')}</p>
+                    <p className="mt-6 max-w-lg text-lg leading-relaxed text-black-100">{t('description')}</p>
+
+                    <ul aria-label={t('stackLabel')} className="mt-6 flex flex-wrap gap-2">
+                        {HeroStack.map((technology) => (
+                            <li
+                                key={technology}
+                                className="rounded-md bg-black-450 px-3 py-1 text-sm text-black-100"
+                            >
+                                {technology}
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className="mt-8 flex flex-wrap gap-3">
+                        <a href="#projects" className={actionButton}>
+                            {t('viewProjects')}
+                        </a>
+                        {cvUrl ? (
+                            <a href={cvUrl} download className={secondaryButton}>
+                                <FiDownload aria-hidden="true" />
+                                {t('downloadCv')}
+                            </a>
+                        ) : (
+                            <button type="button" aria-disabled="true" title={t('cvSoon')} className={secondaryButton}>
+                                <FiDownload aria-hidden="true" />
+                                {t('downloadCv')}
+                            </button>
+                        )}
+                    </div>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm">
+                        <div className="flex items-center gap-3">
+                            <CustomRoundedLink className="animation-btn animation-btn--sm" href={ContactData.github} aria-label="GitHub">
+                                <FiGithub aria-hidden="true" />
+                            </CustomRoundedLink>
+                            <CustomRoundedLink className="animation-btn animation-btn--sm" href={ContactData.linkedin} aria-label="LinkedIn">
+                                <FaLinkedinIn aria-hidden="true" />
+                            </CustomRoundedLink>
+                        </div>
+                        <a href={`mailto:${ContactData.email}`} className={contactLink}>
+                            <FiMail aria-hidden="true" />
+                            {ContactData.email}
+                        </a>
+                    </div>
+                </div>
+
+                {/* El tope por alto evita que la captura grande empuje el recorrido fuera de la pantalla. */}
+                <div className="w-full min-w-0 justify-self-end min-[1440px]:max-w-[calc((100vh-19rem)*1.6)]">
+                    <HeroShowcase />
+                </div>
+            </div>
+        </header>
     );
 }

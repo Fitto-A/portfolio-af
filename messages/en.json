@@ -4,9 +4,18 @@
         "description": "Agustin Fittipaldi's web development portfolio"
     },
     "hero": {
-        "title": "Agustin Fittipaldi",
+        "title": "Agustín Fittipaldi",
         "subtitle": "Software Developer",
-        "description": "With +5 years of experience in web development, I design and build complete platforms: planning, architecture and user experience. My goal is to create robust, scalable systems focused on delivering clear and efficient solutions."
+        "description": "I have been building for the web for over 5 years. Today I build the systems a fishing company uses to run its fleet and its production.",
+        "navProjects": "Projects",
+        "navAbout": "About",
+        "viewProjects": "View projects",
+        "downloadCv": "Download CV",
+        "cvSoon": "CV coming soon",
+        "stackLabel": "Tech stack",
+        "chooseProject": "Choose a system",
+        "screenshotAlt": "Screenshot of {project}",
+        "midStage": "Landing"
     },
     "about": {
         "description": "I have +5 years of experience in web, systems and application development. I have worked on freelance projects with specific objectives, where through client feedback, we achieved the expected results.\n\nSince 2022, I have been working in the IT department of a fishing company, where I was mainly involved in the development of 2 systems that are used today for various management tasks within the company, and a third system currently under development."
@@ -26,12 +35,16 @@
     },
     "homeProjects": {
         "gedef": {
+            "stage": "At sea",
+            "summary": "Fleet management: vessels, fishing operations and dynamic reports.",
             "title": "GEDEF",
             "subtitle": "Fleet Management Application",
             "description": "Internal fleet management system used to register vessels, manage fishing operations and generate dynamic reports.\n\nMainly developed by me using .NET Web API, SQL Server and React for a modern web interface.",
             "role": "Lead Developer"
         },
         "sirius": {
+            "stage": "At the plant",
+            "summary": "Worker and production tracking: clock-ins, QR codes, scales and heatmaps.",
             "title": "SIRIUS",
             "subtitle": "Worker and Production Tracking System",
             "description": "Internal platform used to track employee clock-ins, sector and task assignments, and production weights across multiple plant sectors.\n\nIncludes QR code scanning, scale integrations, heatmap visualization of worker distribution and automatic report generation.",

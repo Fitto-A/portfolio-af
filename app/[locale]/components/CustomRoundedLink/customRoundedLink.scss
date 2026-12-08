@@ -29,7 +29,7 @@ $hover: #EE6C4D;
     }
 }
 
-a{
+a.animation-btn{
     &:hover {
       color: $hover;
       transition: all 0.5s ease-in-out;
@@ -64,3 +64,31 @@ a{
       transition: transform 0.5s;
     }
   }
+
+// Variante chica, usada en el Hero.
+a.animation-btn.animation-btn--sm{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0;
+    padding: 0;
+    font-size: 1.1rem;
+    box-shadow: inset 0 0 0 1px $button;
+
+    &::before,
+    &::after {
+      border-width: 0;
+    }
+
+    &::before {
+      border-top-width: 2px;
+      border-bottom-width: 2px;
+    }
+
+    &::after {
+      border-left-width: 2px;
+      border-right-width: 2px;
+    }
+}

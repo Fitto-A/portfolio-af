@@ -71,4 +71,12 @@ $hover: #EE6C4D;
     }
   }
 
-  
+// Variante en colores neutros para acciones secundarias.
+.form-btn.form-btn--muted{
+    box-shadow: inset 0 0 0 1px #55638B;
+    color: #C0C5D8;
+
+    &:hover {
+        color: $button;
+    }
+}
